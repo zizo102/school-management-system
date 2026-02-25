@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | دفتر المراسلة الإلكتروني</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="student-profile.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+</head>
+
+<body class="bg-light">
+    <!-- الشريط العلوي -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-graduation-cap me-2"></i>دفتر المراسلة الإلكتروني
+            </a>
+            <div class="d-flex align-items-center">
+                <div class="dropdown">
+                    <button
+                        class="btn btn-light dropdown-toggle rounded-pill px-4 py-2 shadow-sm d-flex align-items-center"
+                        type="button" data-bs-toggle="dropdown">
+                        <span class="badge bg-primary-subtle text-primary border border-primary border-opacity-25 me-2"
+                            id="user-role-badge" style="font-size:0.8rem;">دور</span>
+                        <i class="fas fa-user-circle me-2 text-primary"></i> <span id="user-display-name"
+                            class="fw-bold">جار التحميل...</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 animate__animated animate__fadeIn">
+                        <li><a class="dropdown-item py-2" href="#"><i class="fas fa-user ms-2 text-muted"></i> الملف
+                                الشخصي</a></li>
+                        <li><a class="dropdown-item py-2" href="#"><i class="fas fa-cog ms-2 text-muted"></i>
+                                الإعدادات</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><button class="dropdown-item py-2 text-danger" onclick="logout()"><i
+                                    class="fas fa-sign-out-alt ms-2"></i> تسجيل الخروج</button></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- الشريط الجانبي -->
+            <div class="col-md-3 col-lg-2 sidebar bg-white shadow-sm pt-4">
+                <ul class="nav flex-column sidebar-nav" id="sidebar-menu">
+                    <!-- مشترك: الرئيسية -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-target="home">
+                            <i class="fas fa-home"></i> <span>الرئيسية</span>
+                        </a>
+                    </li>
+
+                    <!-- خاص بالمدير -->
+                    <li class="nav-item auth-item" data-roles="admin" style="display: none;">
+                        <a class="nav-link" href="#" data-target="admin-students">
+                            <i class="fas fa-user-graduate"></i> <span>إدارة الطلاب</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="admin" style="display: none;">
+                        <a class="nav-link" href="#" data-target="admin-accounts">
+                            <i class="fas fa-users-cog"></i> <span>إدارة الحسابات</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="admin" style="display: none;">
+                        <a class="nav-link" href="#" data-target="admin-messages">
+                            <i class="fas fa-shield-alt"></i> <span>مراقبة الرسائل</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="admin" style="display: none;">
+                        <a class="nav-link" href="#" data-target="admin-archive">
+                            <i class="fas fa-archive"></i> <span>أرشفة المراسلات</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="admin" style="display: none;">
+                        <a class="nav-link" href="#" data-target="admin-attendance">
+                            <i class="fas fa-calendar-check"></i> <span>الغيابات العامة</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="admin" style="display: none;">
+                        <a class="nav-link" href="schedule.html" data-target="schedule">
+                            <i class="fas fa-calendar-alt"></i> <span>جدول الحصص</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="admin" style="display: none;">
+                        <a class="nav-link" href="class-schedules.html" data-target="class-schedules">
+                            <i class="fas fa-calendar-week"></i> <span>جداول الأقسام</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="admin" style="display: none;">
+                        <a class="nav-link" href="#" data-target="admin-reception">
+                            <i class="fas fa-clock"></i> <span>جدول الاستقبال</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="admin" style="display: none;">
+                        <a class="nav-link" href="#" data-target="admin-reports">
+                            <i class="fas fa-file-signature"></i> <span>تقارير الأساتذة</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="admin" style="display: none;">
+                        <a class="nav-link" href="#" data-target="admin-settings">
+                            <i class="fas fa-cog"></i> <span>الإعدادات العامة</span>
+                        </a>
+                    </li>
+
+                    <!-- خاص بالأستاذ -->
+                    <li class="nav-item auth-item" data-roles="teacher" style="display: none;">
+                        <a class="nav-link" href="#" data-target="teacher-grades">
+                            <i class="fas fa-edit"></i> <span>رصد النقاط</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="teacher" style="display: none;">
+                        <a class="nav-link" href="#" data-target="teacher-notes">
+                            <i class="fas fa-comment-dots"></i> <span>الملاحظات السلوكية</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="teacher" style="display: none;">
+                        <a class="nav-link" href="#" data-target="teacher-schedule">
+                            <i class="fas fa-calendar-week"></i> <span>التوقيت الأسبوعي</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="teacher" style="display: none;">
+                        <a class="nav-link" href="#" data-target="teacher-reports">
+                            <i class="fas fa-file-alt"></i> <span>التقارير</span>
+                        </a>
+                    </li>
+
+                    <!-- خاص بولي الأمر -->
+                    <li class="nav-item auth-item" data-roles="parent" style="display: none;">
+                        <a class="nav-link" href="#" data-target="parent-results">
+                            <i class="fas fa-chart-bar"></i> <span>نتائج الابن</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="parent" style="display: none;">
+                        <a class="nav-link" href="#" data-target="parent-attendance">
+                            <i class="fas fa-clock"></i> <span>سجل الغياب</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="parent" style="display: none;">
+                        <a class="nav-link" href="#" data-target="parent-schedule">
+                            <i class="fas fa-calendar-week"></i> <span>التوزيع الأسبوعي</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="parent" style="display: none;">
+                        <a class="nav-link" href="#" data-target="parent-reception">
+                            <i class="fas fa-user-clock"></i> <span>ساعات الاستقبال</span>
+                        </a>
+                    </li>
+
+                    <!-- مشترك: المراسلات -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="messages">
+                            <i class="fas fa-envelope"></i> <span>المراسلات</span>
+                            <span class="badge bg-danger rounded-pill float-start mt-1 d-none"
+                                id="msg-badge-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- المحتوى الرئيسي -->
+            <div class="col-md-9 col-lg-10 main-content pb-5">
+
+                <!-- ================== القسم الرئيسي ================== -->
+                <div id="home-section" class="page-section active">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-tachometer-alt ms-2 text-primary"></i>نظرة عامة
+                        </h3>
+                        <p class="text-muted mb-0" id="current-date-display"></p>
+                    </div>
+
+                    <!-- واجهة المدير -->
+                    <div class="auth-content" data-roles="admin" style="display: none;">
+                        <div class="row g-4 mb-4">
+                            <div class="col-sm-6 col-xl-3">
+                                <div class="card stat-card bg-gradient-primary border-0 shadow-sm text-white h-100 p-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <p class="mb-1 fw-semibold">إجمالي الطلاب</p>
+                                                <h2 class="fw-bold mb-0" id="admin-metric-students">0</h2>
+                                            </div>
+                                            <div class="icon-shape bg-white text-primary rounded-circle p-3"><i
+                                                    class="fas fa-users fa-lg"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xl-3">
+                                <div class="card stat-card bg-gradient-success border-0 shadow-sm text-white h-100 p-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <p class="mb-1 fw-semibold">الأساتذة</p>
+                                                <h2 class="fw-bold mb-0" id="admin-metric-teachers">0</h2>
+                                            </div>
+                                            <div class="icon-shape bg-white text-success rounded-circle p-3"><i
+                                                    class="fas fa-chalkboard-teacher fa-lg"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xl-3">
+                                <div class="card stat-card bg-gradient-warning border-0 shadow-sm text-white h-100 p-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <p class="mb-1 fw-semibold">غيابات اليوم</p>
+                                                <h2 class="fw-bold mb-0" id="admin-metric-absences">0</h2>
+                                            </div>
+                                            <div class="icon-shape bg-white text-warning rounded-circle p-3"><i
+                                                    class="fas fa-user-slash fa-lg"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xl-3">
+                                <div class="card stat-card bg-gradient-info border-0 shadow-sm text-white h-100 p-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <p class="mb-1 fw-semibold">رسائل من الأولياء</p>
+                                                <h2 class="fw-bold mb-0" id="admin-metric-messages">0</h2>
+                                            </div>
+                                            <div class="icon-shape bg-white text-info rounded-circle p-3"><i
+                                                    class="fas fa-envelope fa-lg"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="alert alert-primary border-0 shadow-sm"><i
+                                class="fas fa-info-circle ms-2"></i><strong>صلاحياتك كمدير:</strong> لديك التحكم الكامل
+                            في إضافة الطلاب، الحسابات، إدارة الأقسام، مراقبة الغيابات بشكل شامل والتحكم بالمراسلات بين
+                            الجميع.</div>
+                    </div>
+
+                    <!-- واجهة الأستاذ -->
+                    <div class="auth-content" data-roles="teacher" style="display: none;">
+                        <div class="row g-4 mb-4">
+                            <div class="col-sm-6 col-md-4">
+                                <div class="card stat-card bg-gradient-primary border-0 shadow-sm text-white h-100 p-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <p class="mb-1 fw-semibold">الأقسام المسندة</p>
+                                                <h2 class="fw-bold mb-0" id="teacher-classes-count">0</h2>
+                                            </div>
+                                            <div class="icon-shape bg-white text-primary rounded-circle p-3"><i
+                                                    class="fas fa-chalkboard fa-lg"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4">
+                                <div class="card stat-card bg-gradient-success border-0 shadow-sm text-white h-100 p-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <p class="mb-1 fw-semibold">نقاط معلقة للشهر</p>
+                                                <h2 class="fw-bold mb-0" id="teacher-pending-grades">-</h2>
+                                            </div>
+                                            <div class="icon-shape bg-white text-success rounded-circle p-3"><i
+                                                    class="fas fa-edit fa-lg"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4">
+                                <div class="card stat-card bg-gradient-info border-0 shadow-sm text-white h-100 p-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <p class="mb-1 fw-semibold">مراسلات الأولياء</p>
+                                                <h2 class="fw-bold mb-0" id="teacher-messages-count">-</h2>
+                                            </div>
+                                            <div class="icon-shape bg-white text-info rounded-circle p-3"><i
+                                                    class="fas fa-comments fa-lg"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card border-0 shadow-sm mb-4" id="teacherAssignedSection" style="display:none;">
+                            <div class="card-header bg-white border-bottom-0 pt-3">
+                                <h5 class="fw-bold"><i class="fas fa-chalkboard ms-2 text-primary"></i>الأقسام المسندة
+                                    إليك</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="teacherClassesList" class="row g-3">
+                                    <!-- سيتم تعبئتها برمجياً -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="alert alert-success border-0 shadow-sm"><i
+                                class="fas fa-check-circle ms-2"></i><strong>قائمة المهام:</strong> يمكنك رصد النقاط،
+                            وضع ملاحظات سلوكية لطلابك فقط، ومراسلة أولياء أمور طلبة الأقسام المسندة إليك مباشرة.</div>
+                    </div>
+
+                    <!-- واجهة الولي -->
+                    <div class="auth-content" data-roles="parent" style="display: none;">
+                        <div class="row g-4 mb-4">
+                            <div class="col-sm-6 col-md-4">
+                                <div class="card stat-card bg-gradient-info border-0 shadow-sm text-white h-100 p-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <p class="mb-1 fw-semibold">آخر معدل تم رصده</p>
+                                                <h2 class="fw-bold mb-0" id="parent-last-grade">-</h2>
+                                            </div>
+                                            <div class="icon-shape bg-white text-info rounded-circle p-3"><i
+                                                    class="fas fa-graduation-cap fa-lg"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4">
+                                <div class="card stat-card bg-gradient-warning border-0 shadow-sm text-white h-100 p-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <p class="mb-1 fw-semibold">مجموع الغيابات (الفصل)</p>
+                                                <h2 class="fw-bold mb-0" id="parent-absences-count">-</h2>
+                                            </div>
+                                            <div class="icon-shape bg-white text-warning rounded-circle p-3"><i
+                                                    class="fas fa-clock fa-lg"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4">
+                                <div class="card stat-card bg-gradient-success border-0 shadow-sm text-white h-100 p-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <p class="mb-1 fw-semibold">الملاحظات التربوية</p>
+                                                <h2 class="fw-bold mb-0" id="parent-behavior-note">-</h2>
+                                            </div>
+                                            <div class="icon-shape bg-white text-success rounded-circle p-3"><i
+                                                    class="fas fa-star fa-lg"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card border-0 shadow-sm mb-4">
+                            <div
+                                class="card-header bg-white border-bottom-0 pt-3 d-flex justify-content-between align-items-center">
+                                <h5 class="fw-bold mb-0"><i class="fas fa-child ms-2 text-primary"></i>ملفات الأبناء
+                                    المرتبطين بحسابك</h5>
+                                <span id="childrenCountBadge" class="badge bg-primary rounded-pill"></span>
+                            </div>
+                            <div class="card-body" id="parentChildrenContainer">
+                                <div class="text-center text-muted py-3"><i class="fas fa-spinner fa-spin"></i> جاري
+                                    التحميل...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ================== أقسام الإدارة (Admin) ================== -->
+
+                <!-- إدارة الطلاب -->
+                <div id="admin-students-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-user-graduate ms-2 text-primary"></i>إدارة بيانات
+                            الطلاب</h3>
+                        <div>
+                            <input type="file" id="excelFileInput" accept=".xlsx, .xls" style="display: none;">
+                            <button id="btnImportFromExcel" class="btn btn-success shadow-sm"
+                                onclick="document.getElementById('excelFileInput').click()"><i
+                                    class="fas fa-file-excel ms-1"></i>استيراد من إكسل</button>
+                            <button class="btn btn-danger shadow-sm ms-2" onclick="deleteAllStudents()">
+                                <i class="fas fa-trash-alt ms-1"></i>حذف كل الطلاب
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <!-- شريط البحث وعداد الطلاب -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="input-group" style="max-width: 380px;">
+                                    <span class="input-group-text bg-white border-end-0"><i
+                                            class="fas fa-search text-muted"></i></span>
+                                    <input type="text" id="studentSearchInput" class="form-control border-start-0"
+                                        placeholder="ابحث اسم، لقب، رقم مدرسي، قسم..."
+                                        oninput="searchStudents(this.value)">
+                                    <button class="btn btn-outline-secondary"
+                                        onclick="searchStudents(''); document.getElementById('studentSearchInput').value=''"><i
+                                            class="fas fa-times"></i></button>
+                                </div>
+                                <span id="studentsCount" class="badge bg-primary rounded-pill fs-6">0 طالب</span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle" id="studentsTable">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>الرقم النظامي</th>
+                                            <th>رقم الإكسل</th>
+                                            <th>اللقب</th>
+                                            <th>الاسم</th>
+                                            <th>القسم</th>
+                                            <th>الصفة</th>
+                                            <th>الجنس</th>
+                                            <th>تاريخ الميلاد</th>
+                                            <th>اسم الأب</th>
+                                            <th>العنوان</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="students-list">
+                                        <tr>
+                                            <td colspan="11" class="text-center text-muted">لم يتم استيراد أي طالب بعد.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إدارة الحسابات -->
+                <div id="admin-accounts-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-users-cog ms-2 text-primary"></i>إدارة الحسابات
+                            الشاملة</h3>
+                        <button class="btn btn-primary shadow-sm" data-bs-toggle="modal"
+                            data-bs-target="#newAccountModal"><i class="fas fa-user-plus ms-1"></i>حساب جديد</button>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-white border-bottom-0 pt-3">
+                                    <h5 class="fw-bold text-success"><i
+                                            class="fas fa-chalkboard-teacher ms-2"></i>حسابات الأساتذة</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>الاسم</th>
+                                                    <th>البريد</th>
+                                                    <th>الإشراف</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="teachers-list">
+                                                <tr>
+                                                    <td colspan="3" class="text-center text-muted">جاري التحميل...</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-white border-bottom-0 pt-3">
+                                    <h5 class="fw-bold text-info"><i class="fas fa-user-friends ms-2"></i>حسابات
+                                        الأولياء</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>الاسم</th>
+                                                    <th>البريد</th>
+                                                    <th>ربط إبن</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="parents-list">
+                                                <tr>
+                                                    <td colspan="3" class="text-center text-muted">جاري التحميل...</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إدارة الغيابات الشاملة (للمدير) -->
+                <div id="admin-attendance-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-calendar-check ms-2 text-primary"></i>سجل
+                            الغيابات العام</h3>
+                        <button class="btn btn-warning shadow-sm" data-bs-toggle="modal"
+                            data-bs-target="#newAttendanceModal"><i class="fas fa-plus ms-1"></i>تسجيل غياب
+                            جديد</button>
+                    </div>
+
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>الطالب</th>
+                                            <th>الرقم المدرسي</th>
+                                            <th>القسم</th>
+                                            <th>التاريخ</th>
+                                            <th>النوع</th>
+                                            <th>التبرير</th>
+                                            <th>ملاحظة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-attendances-list">
+                                        <tr>
+                                            <td colspan="7" class="text-center text-muted py-4">
+                                                <i class="fas fa-spinner fa-spin ms-2"></i> جاري التحميل...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مراقبة الرسائل (للمدير) -->
+                <div id="admin-messages-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark">
+                            <i class="fas fa-shield-alt ms-2 text-primary"></i>مراقبة رسائل الأولياء للأساتذة
+                        </h3>
+                    </div>
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>المرسل (الولي)</th>
+                                            <th>المستلم (الأستاذ)</th>
+                                            <th>الموضوع</th>
+                                            <th>التاريخ</th>
+                                            <th>الرسالة</th>
+                                            <th>القرار</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pending-messages-list">
+                                        <tr>
+                                            <td colspan="6" class="text-center text-muted py-4">
+                                                لا توجد رسائل معلقة حالياً.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أرشفة المراسلات (للمدير) -->
+                <div id="admin-archive-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark">
+                            <i class="fas fa-archive ms-2 text-primary"></i>أرشفة المراسلات
+                        </h3>
+                    </div>
+                    <!-- فلاتر البحث -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <label class="form-label fw-bold">دور المرسل</label>
+                                    <select id="archive-sender-role" class="form-select">
+                                        <option value="">الكل</option>
+                                        <option value="parent">ولي أمر</option>
+                                        <option value="teacher">أستاذ</option>
+                                        <option value="admin">إدارة</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label fw-bold">دور المستلم</label>
+                                    <select id="archive-receiver-role" class="form-select">
+                                        <option value="">الكل</option>
+                                        <option value="parent">ولي أمر</option>
+                                        <option value="teacher">أستاذ</option>
+                                        <option value="admin">إدارة</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label fw-bold">من تاريخ</label>
+                                    <input type="date" id="archive-date-from" class="form-control">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label fw-bold">إلى تاريخ</label>
+                                    <input type="date" id="archive-date-to" class="form-control">
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-primary" onclick="loadArchive()">
+                                        <i class="fas fa-search ms-1"></i>بحث في الأرشيف
+                                    </button>
+                                    <button class="btn btn-outline-secondary" onclick="resetArchiveFilters()">
+                                        <i class="fas fa-redo ms-1"></i>إعادة تعيين الفلاتر
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- جدول الأرشيف -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>المرسل</th>
+                                            <th>المستلم</th>
+                                            <th>الموضوع</th>
+                                            <th>تاريخ الأرشفة</th>
+                                            <th>قرار المدير</th>
+                                            <th>ملاحظات المدير</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="archive-list">
+                                        <tr>
+                                            <td colspan="6" class="text-center text-muted py-4">
+                                                <i class="fas fa-spinner fa-spin"></i> جاري التحميل...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- ترقيم الصفحات -->
+                            <div class="d-flex justify-content-between align-items-center p-3">
+                                <div id="archive-info" class="text-muted">جاري التحميل...</div>
+                                <nav>
+                                    <ul class="pagination mb-0" id="archive-pagination">
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أرشفة المراسلات (للمدير) -->
+                <div id="admin-archive-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark">
+                            <i class="fas fa-archive ms-2 text-primary"></i>أرشفة المراسلات
+                        </h3>
+                    </div>
+                    <!-- فلاتر البحث -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <label class="form-label fw-bold">دور المرسل</label>
+                                    <select id="archive-sender-role" class="form-select">
+                                        <option value="">الكل</option>
+                                        <option value="parent">ولي أمر</option>
+                                        <option value="teacher">أستاذ</option>
+                                        <option value="admin">إدارة</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label fw-bold">دور المستلم</label>
+                                    <select id="archive-receiver-role" class="form-select">
+                                        <option value="">الكل</option>
+                                        <option value="parent">ولي أمر</option>
+                                        <option value="teacher">أستاذ</option>
+                                        <option value="admin">إدارة</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label fw-bold">من تاريخ</label>
+                                    <input type="date" id="archive-date-from" class="form-control">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label fw-bold">إلى تاريخ</label>
+                                    <input type="date" id="archive-date-to" class="form-control">
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-primary" onclick="loadArchive()">
+                                        <i class="fas fa-search ms-1"></i>بحث في الأرشيف
+                                    </button>
+                                    <button class="btn btn-outline-secondary" onclick="resetArchiveFilters()">
+                                        <i class="fas fa-redo ms-1"></i>إعادة تعيين الفلاتر
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- جدول الأرشيف -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>المرسل</th>
+                                            <th>المستلم</th>
+                                            <th>الموضوع</th>
+                                            <th>تاريخ الأرشفة</th>
+                                            <th>قرار المدير</th>
+                                            <th>ملاحظات المدير</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="archive-list">
+                                        <tr>
+                                            <td colspan="6" class="text-center text-muted py-4">
+                                                <i class="fas fa-spinner fa-spin"></i> جاري التحميل...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- ترقيم الصفحات -->
+                            <div class="d-flex justify-content-between align-items-center p-3">
+                                <div id="archive-info" class="text-muted">جاري التحميل...</div>
+                                <nav>
+                                    <ul class="pagination mb-0" id="archive-pagination">
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal حساب جديد -->
+                <div class="modal fade" id="newAccountModal" tabindex="-1" aria-labelledby="newAccountModalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title" id="newAccountModalLabel"><i
+                                        class="fas fa-user-plus ms-2"></i>إضافة حساب جديد</h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                                    aria-label="إغلاق"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="registerAccountForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">الاسم الكامل:</label>
+                                        <input type="text" class="form-control" id="reg-name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">البريد الإلكتروني:</label>
+                                        <input type="email" class="form-control" id="reg-email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">كلمة المرور مبدئية:</label>
+                                        <input type="text" class="form-control" id="reg-password" value="123456"
+                                            required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">نوع الحساب:</label>
+                                        <select class="form-select" id="reg-role" required>
+                                            <option value="teacher">أستاذ</option>
+                                            <option value="parent">ولي أمر</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100" id="btn-reg-account">
+                                        <i class="fas fa-save ms-1"></i> إنشاء الحساب
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal تسجيل غياب جديد -->
+                <div class="modal fade" id="newAttendanceModal" tabindex="-1" aria-labelledby="newAttendanceModalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header bg-warning text-dark">
+                                <h5 class="modal-title" id="newAttendanceModalLabel"><i
+                                        class="fas fa-clock ms-2"></i>تسجيل غياب جديد</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="إغلاق"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="recordAttendanceForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">الرقم المدرسي للطالب:</label>
+                                        <input type="text" class="form-control" id="att-student-number"
+                                            placeholder="مثال: STU2026-..." required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">التاريخ:</label>
+                                        <input type="date" class="form-control" id="att-date" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">نوع الغياب:</label>
+                                        <select class="form-select" id="att-type">
+                                            <option value="غياب">غياب يوم كامل</option>
+                                            <option value="تأخر">تأخر</option>
+                                            <option value="غياب نصف يوم">غياب نصف يوم</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="att-justified">
+                                        <label class="form-check-label" for="att-justified">
+                                            غياب مبرر (بعذر)
+                                        </label>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">تفاصيل إضافية:</label>
+                                        <input type="text" class="form-control" id="att-note"
+                                            placeholder="مثال: مريض، تأخر بسبب النقل...">
+                                    </div>
+                                    <button type="submit" class="btn btn-warning w-100" id="btn-record-attendance">
+                                        <i class="fas fa-save ms-1"></i> تسجيـــل وإشعار الولي
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================== أقسام الأستاذ (Teacher) ================== -->
+                <div id="teacher-grades-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-edit ms-2 text-primary"></i>رصد النقاط والمعدلات
+                        </h3>
+                    </div>
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <label>اختر القسم المستند (صلاحياتك فقط)</label>
+                                    <select class="form-select teacher-class-select" id="teacher-grades-class-select">
+                                        <option value="">اختر القسم...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>المادة</label>
+                                    <input type="text" class="form-control" id="teacher-subject"
+                                        placeholder="مثلاً: تربية بدنية">
+                                </div>
+                                <div class="col-md-3">
+                                    <label>نوع التقييم</label>
+                                    <select class="form-select" id="teacher-evaluation-type">
+                                        <option value="فرض 1">فرض أول</option>
+                                        <option value="فرض 2">فرض ثاني</option>
+                                        <option value="اختبار">اختبار</option>
+                                        <option value="تقويم مستمر">تقويم مستمر</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2 d-flex align-items-end">
+                                    <button class="btn btn-primary w-100" id="btn-load-grades-students"
+                                        onclick="loadTeacherClassStudents('grades')">تحميل القائمة</button>
+                                </div>
+                            </div>
+                            <table class="table">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>الطالب</th>
+                                        <th>النقطة / 20</th>
+                                        <th>ملاحظة للأستاذ (وللولي)</th>
+                                        <th>حفظ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teacher-grades-students-list">
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted py-4">اختر قسماً ثم اضغط "تحميل
+                                            القائمة"</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الملاحظات السلوكية -->
+                <div id="teacher-notes-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-comment-dots ms-2 text-primary"></i>الملاحظات
+                            السلوكية للطلاب</h3>
+                    </div>
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label>اختر القسم</label>
+                                    <select class="form-select teacher-class-select" id="teacher-notes-class-select">
+                                        <option value="">اختر القسم...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 d-flex align-items-end">
+                                    <button class="btn btn-primary w-100" id="btn-load-notes-students"
+                                        onclick="loadTeacherClassStudents('notes')">عرض طلاب القسم</button>
+                                </div>
+                            </div>
+                            <div class="table-responsive" id="teacher-notes-students-container" style="display:none;">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>الطالب</th>
+                                            <th>إضافة ملاحظة سلوكية</th>
+                                            <th>التاريخ</th>
+                                            <th>الإجراء</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="teacher-notes-students-list">
+                                        <!-- سيتم تعبئتها برمجياً -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="teacher-notes-placeholder" class="alert alert-info py-4 text-center">
+                                <i class="fas fa-users fa-2x mb-3 text-secondary opacity-50"></i><br>
+                                الرجاء اختيار القسم المستند إليك لعرض القائمة ورصد ملاحظاتك السلوكية.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================== التوقيت الأسبوعي (الأستاذ) ================== -->
+                <div id="teacher-schedule-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3 no-print">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-calendar-week ms-2 text-primary"></i>توقيت
+                            الأستاذ الأسبوعي</h3>
+                        <button class="btn btn-success shadow-sm" onclick="window.print()">
+                            <i class="fas fa-print ms-1"></i>طباعة التوقيت
+                        </button>
+                    </div>
+                    <div id="teacher-schedule-container">
+                        <div class="alert alert-info py-4 text-center">
+                            <i class="fas fa-spinner fa-spin fa-2x mb-3 text-primary"></i><br>
+                            جاري جلب التوقيت الأسبوعي...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================== أقسام الولي (Parent) ================== -->
+                <div id="parent-results-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-chart-line ms-2 text-primary"></i>النقاط
+                            والمعدلات</h3>
+                    </div>
+                    <div id="parent-results-container">
+                        <!-- سيتم تعبئة البيانات برمجياً لكل إبن -->
+                        <div class="alert alert-info py-4 text-center">
+                            <i class="fas fa-spinner fa-spin fa-2x mb-3 text-primary"></i><br>
+                            جاري جلب النقاط والمعدلات...
+                        </div>
+                    </div>
+                </div>
+
+                <div id="parent-attendance-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-clock ms-2 text-danger"></i>سجل المواظبة
+                            والغيابات</h3>
+                        <button class="btn btn-primary shadow-sm" data-bs-toggle="modal"
+                            data-bs-target="#justificationModal" onclick="loadUnjustifiedAbsences()">
+                            <i class="fas fa-file-medical-alt ms-1"></i>تبرير غياب
+                        </button>
+                    </div>
+                    <div id="parent-attendance-container">
+                        <div class="alert alert-info py-4 text-center">
+                            <i class="fas fa-spinner fa-spin fa-2x mb-3 text-danger"></i><br>
+                            جاري جلب سجل الغيابات...
+                        </div>
+                    </div>
+                </div>
+
+                <div id="parent-schedule-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3 no-print">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-calendar-week ms-2 text-primary"></i>التوزيع
+                            الأسبوعي الرسمي</h3>
+                        <button class="btn btn-success shadow-sm" onclick="window.print()">
+                            <i class="fas fa-print ms-1"></i>طباعة التوزيع
+                        </button>
+                    </div>
+                    <div id="parent-schedule-container">
+                        <div class="alert alert-info py-4 text-center">
+                            <i class="fas fa-spinner fa-spin fa-2x mb-3 text-primary"></i><br>
+                            جاري جلب التوزيع الأسبوعي...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================== جدول استقبال الأساتذة (الإدارة) ================== -->
+                <div id="admin-reception-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-clock ms-2 text-primary"></i>إعداد جدول الاستقبال
+                        </h3>
+                        <button class="btn btn-success shadow-sm" onclick="saveAdminReception()">
+                            <i class="fas fa-save ms-1"></i>حفظ الجدول
+                        </button>
+                    </div>
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="alert alert-info"><i class="fas fa-info-circle me-1"></i> يتم استخراج قائمة
+                                الأساتذة تلقائياً من جدول الحصص. يرجى تحديد يوم وساعة الاستقبال لكل أستاذ.</div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle text-center">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>الرقم</th>
+                                            <th>اسم الأستاذ(ة)</th>
+                                            <th>المواد التي يدرسها</th>
+                                            <th>يوم الاستقبال</th>
+                                            <th>من الساعة</th>
+                                            <th>إلى الساعة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-reception-tbody">
+                                        <tr>
+                                            <td colspan="6" class="py-4"><i
+                                                    class="fas fa-spinner fa-spin text-primary me-2"></i>جاري جلب قائمة
+                                                الأساتذة...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================== الإعدادات العامة (الإدارة) ================== -->
+                <div id="admin-settings-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-cog ms-2 text-primary"></i>الإعدادات العامة</h3>
+                        <button class="btn btn-success shadow-sm" onclick="saveAdminSettings()">
+                            <i class="fas fa-save ms-1"></i>حفظ الإعدادات
+                        </button>
+                    </div>
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <form id="admin-settings-form">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">اسم المؤسسة:</label>
+                                    <input type="text" id="setting-school-name" class="form-control"
+                                        placeholder="مثال: متوسطة / ثانوية بن بوالعيد">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">السنة الدراسية:</label>
+                                    <input type="text" id="setting-academic-year" class="form-control"
+                                        placeholder="مثال: 2025 / 2026">
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================== جدول استقبال الأساتذة (الولي) ================== -->
+                <div id="parent-reception-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3 no-print">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-user-clock ms-2 text-primary"></i>ساعات الاستقبال
+                        </h3>
+                        <button class="btn btn-success shadow-sm" onclick="window.print()">
+                            <i class="fas fa-print ms-1"></i>طباعة الجدول
+                        </button>
+                    </div>
+                    <div id="parent-reception-container">
+                        <div class="alert alert-info py-4 text-center">
+                            <i class="fas fa-spinner fa-spin fa-2x mb-3 text-primary"></i><br>
+                            جاري جلب ساعات الاستقبال...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================== صفحة التقارير (الأستاذ) ================== -->
+                <div id="teacher-reports-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-file-alt ms-2 text-primary"></i>التقارير الرسمية
+                        </h3>
+                        <button class="btn btn-primary shadow-sm" onclick="showReportForm()" id="btn-new-report">
+                            <i class="fas fa-plus ms-1"></i>تقرير جديد
+                        </button>
+                    </div>
+
+                    <!-- اختيار نوع التقرير -->
+                    <div id="report-type-chooser" class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100 report-type-card"
+                                onclick="selectReportType('deprivation')"
+                                style="cursor:pointer;transition:all 0.25s;border-radius:16px;overflow:hidden;">
+                                <div class="card-body p-4 text-center">
+                                    <div class="mb-3" style="font-size:3rem;">🚫</div>
+                                    <h5 class="fw-bold text-danger mb-2">النموذج الأول</h5>
+                                    <p class="text-muted mb-0 small">تقرير حرمان تلميذ(ة) من الحصة</p>
+                                    <span class="badge bg-danger-subtle text-danger mt-2">القرار رقم 65</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- النموذج الثاني: تقرير انضباطي -->
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100 cursor-pointer hover-shadow transition-all"
+                                onclick="selectReportType('discipline')" style="border-radius:16px;">
+                                <div class="card-body p-4 text-center">
+                                    <div class="mb-3" style="font-size:3rem;">📝</div>
+                                    <h5 class="fw-bold text-primary mb-2">النموذج الثاني</h5>
+                                    <p class="text-muted mb-0 small">تقرير انضباطي رسمي (وصف وقائع)</p>
+                                    <span class="badge bg-primary-subtle text-primary mt-2">تقرير إداري</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- نموذج التقرير -->
+                    <div id="report-form-container" style="display:none;">
+                        <div class="card border-0 shadow-sm mb-4" style="border-radius:16px;overflow:hidden;">
+                            <div class="card-header text-white d-flex justify-content-between align-items-center"
+                                id="report-form-header" style="background:linear-gradient(135deg,#c0392b,#e74c3c);">
+                                <h5 class="mb-0 fw-bold" id="report-form-title">
+                                    <i class="fas fa-file-alt ms-2"></i>تقرير حرمان تلميذ من الحصة
+                                </h5>
+                                <button class="btn btn-sm btn-light" onclick="hideReportForm()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="card-body p-4">
+                                <!-- معلومات المؤسسة -->
+                                <div class="row g-3 mb-4 p-3 rounded-3" style="background:#f8f9fa;">
+                                    <h6 class="text-muted fw-bold"><i class="fas fa-school ms-1"></i> معلومات المؤسسة
+                                    </h6>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-bold small">مديرية التربية لولاية:</label>
+                                        <input type="text" id="rpt-wilaya" class="form-control"
+                                            placeholder="اسم الولاية">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-bold small">المؤسسة:</label>
+                                        <input type="text" id="rpt-school" class="form-control"
+                                            placeholder="اسم المؤسسة">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-bold small">السنة الدراسية:</label>
+                                        <input type="text" id="rpt-year" class="form-control"
+                                            placeholder="مثال: 2025 / 2026">
+                                    </div>
+                                </div>
+
+                                <!-- اختيار التلميذ -->
+                                <div class="row g-3 mb-4">
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold">البحث واختيار التلميذ(ة): <span
+                                                class="text-danger">*</span></label>
+                                        <div class="position-relative">
+                                            <input type="text" id="rpt-student-search" class="form-control"
+                                                placeholder="ابحث بالاسم أو الرقم المدرسي..."
+                                                oninput="searchReportStudent(this.value)" autocomplete="off">
+                                            <i class="fas fa-search position-absolute"
+                                                style="left:12px;top:50%;transform:translateY(-50%);color:#aaa;"></i>
+                                        </div>
+                                        <div id="rpt-student-results" class="border rounded-2 mt-1"
+                                            style="display:none;max-height:200px;overflow-y:auto;background:#fff;position:relative;z-index:999;">
+                                        </div>
+                                        <div id="rpt-student-selected" class="alert alert-success py-2 mt-2"
+                                            style="display:none;">
+                                            <i class="fas fa-check-circle ms-1"></i>
+                                            <span id="rpt-student-name-display"></span>
+                                            <button class="btn btn-sm btn-outline-danger ms-2 float-start"
+                                                onclick="clearReportStudent()">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                        <input type="hidden" id="rpt-student-id">
+                                        <input type="hidden" id="rpt-student-name">
+                                        <input type="hidden" id="rpt-student-class">
+                                    </div>
+                                </div>
+
+                                <!-- تفاصيل الحصة -->
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-bold small">المادة:</label>
+                                        <input type="text" id="rpt-subject" class="form-control"
+                                            placeholder="مثال: رياضيات">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-bold small">القسم:</label>
+                                        <input type="text" id="rpt-class" class="form-control" placeholder="مثال: 3 م أ"
+                                            readonly>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-bold small">توقيت الحصة:</label>
+                                        <input type="text" id="rpt-session-time" class="form-control"
+                                            placeholder="مثال: 08:00-09:00">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-bold small">يوم:</label>
+                                        <select id="rpt-day" class="form-select">
+                                            <option value="">اختر اليوم</option>
+                                            <option>الأحد</option>
+                                            <option>الاثنين</option>
+                                            <option>الثلاثاء</option>
+                                            <option>الأربعاء</option>
+                                            <option>الخميس</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-bold small">على الساعة:</label>
+                                        <input type="time" id="rpt-hour" class="form-control">
+                                    </div>
+                                </div>
+
+                                <!-- الأسباب -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">الأسباب (يرجى ذكر الأسباب بدقة): <span
+                                            class="text-danger">*</span></label>
+                                    <textarea id="rpt-reasons" class="form-control" rows="4"
+                                        placeholder="اذكر الأسباب أو موضوع التقرير بدقة..."></textarea>
+                                </div>
+
+                                <!-- الإجراءات المتخذة (تظهر فقط للنموذج الثالث) -->
+                                <div id="rpt-actions-section" style="display:none;" class="mb-3">
+                                    <label class="form-label fw-bold">الإجراءات المتخذة من طرف الأستاذ:</label>
+                                    <div class="row g-2">
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="تنبيه شفوي أول"
+                                                    id="act-1">
+                                                <label class="form-check-label small" for="act-1">تنبيه شفوي أول</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="تنبيه شفوي ثانٍ"
+                                                    id="act-2">
+                                                <label class="form-check-label small" for="act-2">تنبيه شفوي
+                                                    ثانٍ</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="إخراج من القسم"
+                                                    id="act-3">
+                                                <label class="form-check-label small" for="act-3">إخراج من القسم</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox"
+                                                    value="إعلام مستشار التربية" id="act-4">
+                                                <label class="form-check-label small" for="act-4">إعلام مستشار
+                                                    التربية</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="تسجيل ملاحظة"
+                                                    id="act-5">
+                                                <label class="form-check-label small" for="act-5">تسجيل ملاحظة</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="استدعاء الولي"
+                                                    id="act-6">
+                                                <label class="form-check-label small" for="act-6">استدعاء الولي</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- الاقتراح -->
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">اقتراح الأستاذ(ة):</label>
+                                    <textarea id="rpt-suggestion" class="form-control" rows="2"
+                                        placeholder="ما هو اقتراحك بخصوص هذا التلميذ..."></textarea>
+                                </div>
+
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-success px-4" onclick="submitReport()"
+                                        id="btn-submit-report">
+                                        <i class="fas fa-paper-plane ms-1"></i> إرسال التقرير إلى الإدارة
+                                    </button>
+                                    <button class="btn btn-outline-primary px-4" onclick="previewReport()">
+                                        <i class="fas fa-eye ms-1"></i> معاينة وطباعة
+                                    </button>
+                                    <button class="btn btn-outline-secondary" onclick="hideReportForm()">
+                                        إلغاء
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- قائمة تقارير الأستاذ -->
+                    <div class="card border-0 shadow-sm" style="border-radius:16px;overflow:hidden;">
+                        <div class="card-header bg-white border-bottom py-3">
+                            <h5 class="fw-bold mb-0"><i class="fas fa-list ms-2 text-primary"></i>تقاريري المُرسلة</h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>النوع</th>
+                                            <th>التلميذ(ة)</th>
+                                            <th>القسم</th>
+                                            <th>المادة</th>
+                                            <th>التاريخ</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="teacher-reports-list">
+                                        <tr>
+                                            <td colspan="7" class="text-center py-4 text-muted">
+                                                <i class="fas fa-spinner fa-spin"></i> جاري التحميل...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================== صفحة التقارير (المدير) ================== -->
+                <div id="admin-reports-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-file-signature ms-2 text-primary"></i>تقارير
+                            الأساتذة</h3>
+                        <div class="d-flex gap-2">
+                            <select id="admin-report-filter" class="form-select form-select-sm"
+                                onchange="filterAdminReports()" style="width:auto;">
+                                <option value="">كل الأنواع</option>
+                                <option value="deprivation">حرمان من الحصة</option>
+                                <option value="expulsion">صد تلميذ</option>
+                                <option value="discipline">تقرير انضباطي</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm" style="border-radius:16px;overflow:hidden;">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>نوع التقرير</th>
+                                            <th>الأستاذ(ة)</th>
+                                            <th>التلميذ(ة)</th>
+                                            <th>القسم</th>
+                                            <th>المادة</th>
+                                            <th>التاريخ</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-reports-list">
+                                        <tr>
+                                            <td colspan="8" class="text-center py-4 text-muted">
+                                                <i class="fas fa-spinner fa-spin"></i> جاري التحميل...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal معاينة التقرير للطباعة -->
+                <div class="modal fade" id="reportPreviewModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header no-print">
+                                <h5 class="modal-title"><i class="fas fa-print ms-2"></i> معاينة التقرير</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body" id="report-preview-body" style="direction:rtl;font-family:Arial;">
+                            </div>
+                            <div class="modal-footer no-print">
+                                <button class="btn btn-success" onclick="printReportPreview()">
+                                    <i class="fas fa-print ms-1"></i> طباعة
+                                </button>
+                                <button class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal تبرير الغياب -->
+                <div class="modal fade" id="justificationModal" tabindex="-1" aria-labelledby="justificationModalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title" id="justificationModalLabel">
+                                    <i class="fas fa-file-medical-alt ms-2"></i>تبرير غياب
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                                    aria-label="إغلاق"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="justificationForm">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">اختر الغياب المراد تبريره:</label>
+                                        <select class="form-select" id="absenceSelect" required>
+                                            <option value="">جاري التحميل...</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">سبب الغياب:</label>
+                                        <textarea class="form-control" id="absenceReason" rows="3" required
+                                            placeholder="اكتب سبب الغياب بشكل مفصل..."></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">سبب عدم الحضور (إذا كان التبرير شخصي):</label>
+                                        <textarea class="form-control" id="parentAbsenceReason" rows="2"
+                                            placeholder="اكتب سبب عدم حضورك للمؤسسة شخصياً..."></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">نوع التبرير:</label>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="justificationType"
+                                                id="justificationPersonal" value="personal" checked>
+                                            <label class="form-check-label" for="justificationPersonal">
+                                                تبرير شخصي (حضور للمؤسسة)
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="justificationType"
+                                                id="justificationWritten" value="written">
+                                            <label class="form-check-label" for="justificationWritten">
+                                                تبرير كتابي (مراسلة/فاسك/إيميل)
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle ms-2"></i>
+                                        <strong>ملاحظة قانونية:</strong>
+                                        <ul class="mb-0 mt-2">
+                                            <li>القانون التوجيهي للتربية الوطنية (رقم 08-04) المؤرخ في 23 جانفي 2008،
+                                                يلزم التلميذ بالمواظبة والانتظام في الدراسة.</li>
+                                            <li>القرار رقم 65 (المؤرخ في 12 جويلية 2018)، المادة 51: يُلزم الأولياء
+                                                بالتبرير عن تأخرات أبنائهم وغياباتهم إما بالحضور الشخصي أو عن طريق وسائل
+                                                الاتصال المتوفرة.</li>
+                                            <li>المادة 52: تُعرض الغيابات المتكررة غير المبررة التلميذ المعني إلى عقوبات
+                                                طبقا للتنظيم المعمول به.</li>
+                                        </ul>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fas fa-paper-plane ms-1"></i> إرسال التبرير
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================== قسم المراسلات المشترك ================== -->
+                <div id="messages-section" class="page-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                        <h3 class="fw-bold text-dark"><i class="fas fa-envelope ms-2 text-primary"></i>نظام المراسلات
+                            الداخلية</h3>
+                        <button class="btn btn-primary shadow-sm" data-bs-toggle="modal"
+                            data-bs-target="#newMessageModal" onclick="loadContacts()"><i
+                                class="fas fa-paper-plane ms-1"></i>رسالة جديدة</button>
+                    </div>
+
+                    <!-- تبويبات المراسلات -->
+                    <ul class="nav nav-tabs mb-3" id="messagesTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-bold" id="inbox-tab" data-bs-toggle="tab"
+                                data-bs-target="#inbox" type="button" role="tab" onclick="loadMessages('inbox')">
+                                <i class="fas fa-inbox ms-1 text-primary"></i>صندوق الوارد
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold" id="sent-tab" data-bs-toggle="tab" data-bs-target="#sent"
+                                type="button" role="tab" onclick="loadMessages('sent')">
+                                <i class="fas fa-paper-plane ms-1 text-success"></i>البريد المرسل
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content border-0 shadow-sm card" id="messagesTabContent">
+                        <div class="tab-pane fade show active p-3" id="inbox" role="tabpanel">
+                            <div class="list-group list-group-flush" id="inbox-list">
+                                <div class="text-center py-4 text-muted"><i
+                                        class="fas fa-spinner fa-spin fa-2x mb-3"></i><br>جاري تحميل صندوق الوارد...
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade p-3" id="sent" role="tabpanel">
+                            <div class="list-group list-group-flush" id="sent-list">
+                                <div class="text-center py-4 text-muted">جاري تحميل البريد المرسل...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal رسالة جديدة — تصميم ذكي -->
+                <div class="modal fade" id="newMessageModal" tabindex="-1" aria-labelledby="newMessageModalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered" style="max-width:520px;">
+                        <div class="modal-content"
+                            style="border-radius:18px;border:none;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.18);">
+
+                            <!-- Header -->
+                            <div class="modal-header"
+                                style="background:linear-gradient(135deg,#0e7f7f,#14b8a6);border:none;padding:18px 22px;">
+                                <h6 class="modal-title fw-bold text-white mb-0" id="newMessageModalLabel">
+                                    <i class="fas fa-paper-plane ms-2"></i>رسالة جديدة
+                                </h6>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                                    aria-label="إغلاق"></button>
+                            </div>
+
+                            <div class="modal-body p-0">
+                                <form id="sendMessageForm">
+
+                                    <!-- اختيار نوع المستلم بأزرار -->
+                                    <div style="padding:18px 20px 0;">
+                                        <div
+                                            style="font-size:0.75rem;color:#64748b;font-weight:700;margin-bottom:10px;">
+                                            إرسال إلى:</div>
+                                        <div
+                                            style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px;">
+                                            <button type="button" id="recv-type-teacher" class="auth-item"
+                                                data-roles="admin,parent" onclick="setReceiverType('teacher')"
+                                                style="padding:12px;border-radius:12px;border:2px solid #e2e8f0;background:#f8fafc;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:700;font-size:0.88rem;color:#475569;transition:all 0.2s;display:flex;flex-direction:column;align-items:center;gap:6px;">
+                                                <span style="font-size:1.5rem;">👨‍🏫</span>
+                                                الأساتذة
+                                            </button>
+                                            <button type="button" id="recv-type-admin"
+                                                onclick="setReceiverType('admin')"
+                                                style="padding:12px;border-radius:12px;border:2px solid #e2e8f0;background:#f8fafc;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:700;font-size:0.88rem;color:#475569;transition:all 0.2s;display:flex;flex-direction:column;align-items:center;gap:6px;">
+                                                <span style="font-size:1.5rem;">👔</span>
+                                                الإدارة
+                                            </button>
+                                            <button type="button" id="recv-type-parent" class="auth-item"
+                                                data-roles="teacher,admin" onclick="setReceiverType('parent')"
+                                                style="padding:12px;border-radius:12px;border:2px solid #e2e8f0;background:#f8fafc;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:700;font-size:0.88rem;color:#475569;transition:all 0.2s;display:flex;flex-direction:column;align-items:center;gap:6px;">
+                                                <span style="font-size:1.5rem;">👨‍👩‍👧</span>
+                                                ولي أمر
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- قسم اختيار الأستاذ -->
+                                    <div id="teacher-receiver-section" style="display:none;padding:0 20px;">
+                                        <div style="margin-bottom:14px;">
+                                            <label
+                                                style="font-size:0.78rem;font-weight:700;color:#475569;display:block;margin-bottom:6px;">اختر
+                                                الأستاذ</label>
+                                            <div style="position:relative;">
+                                                <i class="fas fa-chalkboard-teacher"
+                                                    style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:0.85rem;pointer-events:none;"></i>
+                                                <select id="msg-teacher-receiver" class="form-select"
+                                                    style="padding-right:36px;border:1.5px solid #e2e8f0;border-radius:10px;font-family:'Cairo',sans-serif;font-size:0.9rem;">
+                                                    <option value="">اختر الأستاذ المستلم...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- قسم اختيار الإدارة -->
+                                    <div id="admin-receiver-section" style="display:none;padding:0 20px;">
+                                        <div style="margin-bottom:14px;">
+                                            <label
+                                                style="font-size:0.78rem;font-weight:700;color:#475569;display:block;margin-bottom:6px;">اختر
+                                                الإدارة</label>
+                                            <div style="position:relative;">
+                                                <i class="fas fa-user-tie"
+                                                    style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:0.85rem;pointer-events:none;"></i>
+                                                <select id="msg-admin-receiver" class="form-select"
+                                                    style="padding-right:36px;border:1.5px solid #e2e8f0;border-radius:10px;font-family:'Cairo',sans-serif;font-size:0.9rem;">
+                                                    <option value="">اختر الإدارة المستلمة...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- قسم البحث عن ولي الأمر عبر الطالب (الجزء الذكي) -->
+                                    <div id="parent-receiver-section" style="display:none;padding:0 20px;">
+
+                                        <!-- مربع البحث -->
+                                        <div style="margin-bottom:4px;">
+                                            <label
+                                                style="font-size:0.78rem;font-weight:700;color:#475569;display:block;margin-bottom:6px;">
+                                                <i class="fas fa-search ms-1" style="color:#0e7f7f;"></i>البحث بالرقم
+                                                النظامي أو اسم التلميذ
+                                            </label>
+                                            <div style="position:relative;">
+                                                <i class="fas fa-search"
+                                                    style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:0.85rem;pointer-events:none;"></i>
+                                                <input type="text" id="student-search-input" autocomplete="off"
+                                                    placeholder="ابحث بالرقم النظامي (STU...) أو اسم التلميذ..."
+                                                    oninput="searchStudentParent(this.value)"
+                                                    style="width:100%;padding:11px 38px 11px 12px;border:1.5px solid #e2e8f0;border-radius:10px;font-family:'Cairo',sans-serif;font-size:0.88rem;outline:none;transition:all 0.2s;">
+                                                <span id="search-spinner"
+                                                    style="display:none;position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#0e7f7f;">
+                                                    <i class="fas fa-spinner fa-spin" style="font-size:0.85rem;"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <!-- نتائج البحث -->
+                                        <div id="student-search-results"
+                                            style="margin-bottom:14px;max-height:230px;overflow-y:auto;"></div>
+
+                                        <!-- الولي المختار -->
+                                        <div id="selected-parent-card"
+                                            style="display:none;margin-bottom:14px;background:#f0fdfa;border:1.5px solid rgba(14,127,127,0.25);border-radius:12px;padding:13px 15px;">
+                                            <div
+                                                style="font-size:0.7rem;font-weight:700;color:#0e7f7f;margin-bottom:7px;">
+                                                <i class="fas fa-check-circle ms-1"></i>تم اختيار ولي الأمر
+                                            </div>
+                                            <div style="display:flex;align-items:center;gap:11px;">
+                                                <div
+                                                    style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#0e7f7f,#14b8a6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.9rem;flex-shrink:0;">
+                                                    <i class="fas fa-user"></i>
+                                                </div>
+                                                <div style="flex:1;min-width:0;">
+                                                    <div style="font-weight:800;color:#0f172a;font-size:0.9rem;"
+                                                        id="selected-parent-name">—</div>
+                                                    <div style="font-size:0.76rem;color:#64748b;"
+                                                        id="selected-parent-email">—</div>
+                                                </div>
+                                                <button type="button" onclick="clearParentSelection()"
+                                                    style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:0.8rem;">
+                                                    <i class="fas fa-times"></i>
+                                                </button>
+                                            </div>
+                                            <input type="hidden" id="msg-parent-receiver">
+                                        </div>
+                                    </div>
+
+                                    <!-- الموضوع والرسالة (مشترك) -->
+                                    <div id="message-body-section" style="display:none;padding:0 20px 20px;">
+                                        <div style="margin-bottom:12px;">
+                                            <label
+                                                style="font-size:0.78rem;font-weight:700;color:#475569;display:block;margin-bottom:6px;">الموضوع</label>
+                                            <input type="text" id="msg-subject" required placeholder="موضوع الرسالة..."
+                                                style="width:100%;padding:11px 14px;border:1.5px solid #e2e8f0;border-radius:10px;font-family:'Cairo',sans-serif;font-size:0.9rem;outline:none;transition:all 0.2s;">
+                                        </div>
+                                        <div>
+                                            <label
+                                                style="font-size:0.78rem;font-weight:700;color:#475569;display:block;margin-bottom:6px;">نص
+                                                الرسالة</label>
+                                            <textarea id="msg-body" required rows="4" placeholder="اكتب رسالتك هنا..."
+                                                style="width:100%;padding:11px 14px;border:1.5px solid #e2e8f0;border-radius:10px;font-family:'Cairo',sans-serif;font-size:0.9rem;outline:none;resize:vertical;transition:all 0.2s;"></textarea>
+                                        </div>
+
+                                        <!-- تنبيه للولي←أستاذ -->
+                                        <div id="pending-notice"
+                                            style="display:none;margin-top:10px;background:#fffbeb;border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:9px 12px;font-size:0.78rem;color:#92400e;">
+                                            <i class="fas fa-info-circle ms-1"></i>
+                                            ستمر هذه الرسالة عبر الإدارة للمراجعة قبل وصولها للأستاذ.
+                                        </div>
+                                    </div>
+
+                                </form>
+                            </div>
+
+                            <!-- Footer -->
+                            <div class="modal-footer" style="padding:12px 20px;border-top:1px solid #f1f5f9;gap:8px;">
+                                <button type="button" class="btn btn-sm btn-secondary rounded-pill px-4"
+                                    data-bs-dismiss="modal">إلغاء</button>
+                                <button type="submit" form="sendMessageForm" class="btn btn-sm rounded-pill px-4"
+                                    id="btn-send-msg"
+                                    style="background:linear-gradient(135deg,#0e7f7f,#14b8a6);border:none;color:#fff;font-family:'Cairo',sans-serif;font-weight:700;">
+                                    <i class="fas fa-paper-plane ms-1"></i> إرسال
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="student-profile.js"></script>
+    <script src="main.js"></script>
+    <script src="schedule-nav.js"></script>
+</body>
+
+</html>

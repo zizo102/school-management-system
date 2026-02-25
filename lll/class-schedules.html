@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جداول الأقسام الأسبوعية | دفتر المراسلة الإلكتروني</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Amiri:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn {
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* تنسيق جدول القسم الرسمي */
+        .official-schedule-container {
+            background: white;
+            width: 210mm;
+            /* A4 Width */
+            min-height: 297mm;
+            /* A4 Height */
+            padding: 20mm;
+            margin: 30px auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            box-sizing: border-box;
+            page-break-after: always;
+        }
+
+        .official-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px double #000;
+            padding-bottom: 15px;
+        }
+
+        .official-header h2 {
+            font-family: 'Amiri', serif;
+            font-weight: 800;
+            font-size: 22px;
+            margin: 5px 0;
+        }
+
+        .official-header h3 {
+            font-family: 'Amiri', serif;
+            font-size: 19px;
+            margin: 5px 0;
+        }
+
+        .official-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .official-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            margin-top: 10px;
+            table-layout: fixed;
+        }
+
+        .official-table th,
+        .official-table td {
+            border: 2px solid #000;
+            padding: 8px 4px;
+            font-size: 13px;
+            word-wrap: break-word;
+            height: 60px;
+        }
+
+        .official-table th {
+            background-color: #f2f2f2;
+            font-weight: 800;
+        }
+
+        .day-name {
+            font-weight: 800;
+            background-color: #f9f9f9;
+            width: 15%;
+        }
+
+        .cell-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .cell-subject {
+            font-weight: 800;
+            color: #000;
+            font-size: 12px;
+        }
+
+        .cell-teacher {
+            font-size: 10px;
+            color: #444;
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #333;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: none;
+            z-index: 2000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            animation: fadeInRight 0.5s;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            .sidebar,
+            .navbar,
+            .controls,
+            .email-form {
+                display: none !important;
+            }
+
+            .main-content {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .official-schedule-container {
+                margin: 0;
+                box-shadow: none;
+                width: 100%;
+                height: 100%;
+                padding: 10mm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- الشريط العلوي -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <i class="fas fa-graduation-cap me-2"></i>دفتر المراسلة الإلكتروني
+            </a>
+            <div class="d-flex align-items-center">
+                <div class="dropdown">
+                    <button
+                        class="btn btn-light dropdown-toggle rounded-pill px-4 py-2 shadow-sm d-flex align-items-center"
+                        type="button" data-bs-toggle="dropdown">
+                        <span class="badge bg-primary-subtle text-primary border border-primary border-opacity-25 me-2"
+                            id="user-role-badge" style="font-size:0.8rem;">دور</span>
+                        <i class="fas fa-user-circle me-2 text-primary"></i> <span id="user-display-name"
+                            class="fw-bold">جار التحميل...</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                        <li><a class="dropdown-item py-2" href="dashboard.html"><i
+                                    class="fas fa-tachometer-alt ms-2 text-muted"></i> لوحة التحكم</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><button class="dropdown-item py-2 text-danger" onclick="logout()"><i
+                                    class="fas fa-sign-out-alt ms-2"></i> تسجيل الخروج</button></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- الشريط الجانبي -->
+            <div class="col-md-3 col-lg-2 sidebar bg-white shadow-sm pt-4">
+                <ul class="nav flex-column sidebar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i> <span>الرئيسية</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="admin">
+                        <a class="nav-link" href="schedule.html">
+                            <i class="fas fa-calendar-alt"></i> <span>جدول الحصص</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="admin">
+                        <a class="nav-link active" href="class-schedules.html">
+                            <i class="fas fa-calendar-week"></i> <span>جداول الأقسام</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- المحتوى الرئيسي -->
+            <div class="col-md-9 col-lg-10 main-content pb-5">
+                <!-- عنوان الصفحة -->
+                <div class="d-flex justify-content-between align-items-center mb-4 mt-3 no-print">
+                    <h3 class="fw-bold text-dark"><i class="fas fa-calendar-week ms-2 text-primary"></i>جداول الأقسام
+                        الأسبوعية</h3>
+                </div>
+
+                <!-- أزرار التحكم -->
+                <div class="controls no-print">
+                    <button class="btn btn-primary shadow-sm" onclick="generateAllSchedules()">
+                        <i class="fas fa-sync-alt ms-2"></i>إنشاء جداول الأقسام
+                    </button>
+                    <button class="btn btn-primary shadow-sm" onclick="generateAllTeachersSchedules()">
+                        <i class="fas fa-chalkboard-teacher ms-2"></i>إنشاء جداول الأساتذة
+                    </button>
+                    <button class="btn btn-success shadow-sm" onclick="window.print()">
+                        <i class="fas fa-print ms-2"></i>طباعة جداول الأقسام
+                    </button>
+                    <button class="btn btn-info shadow-sm text-white" onclick="sendAllToParents()">
+                        <i class="fas fa-paper-plane ms-2"></i>إرسال للجميع
+                    </button>
+                </div>
+
+                <div id="saveMsg" class="notification">تم تنفيذ العملية بنجاح! ✅</div>
+
+                <!-- حاوية جداول الأقسام -->
+                <div id="schedulesContainer">
+                    <div class="text-center text-muted py-5 no-print">
+                        <i class="fas fa-calendar-alt fa-4x mb-3 opacity-25"></i>
+                        <p class="fs-5">اضغط على زر "إنشاء جداول الأقسام" لعرض وتوليد الجداول الأسبوعية لكل قسم بناءً
+                            على البيانات المدخلة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const HOSTED_BACKEND_URL = '';
+        let API_URL = '';
+
+        if (HOSTED_BACKEND_URL) {
+            API_URL = HOSTED_BACKEND_URL;
+        } else {
+            let origin = window.location.origin;
+            if (origin === 'null' || origin.includes('file://')) {
+                API_URL = 'http://127.0.0.1:3000/api';
+            } else if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
+                API_URL = 'http://127.0.0.1:3000/api';
+            } else {
+                API_URL = origin + '/api';
+            }
+        }
+
+        async function apiGetState(key) {
+            try {
+                const response = await fetch(`${API_URL}/state/${encodeURIComponent(key)}`);
+                if (!response.ok) return null;
+                const data = await response.json();
+                return data?.value ?? null;
+            } catch { return null; }
+        }
+
+        async function loadScheduleData() {
+            try {
+                let dataFromDb = await apiGetState('scheduleData');
+                if (Array.isArray(dataFromDb) && dataFromDb.length > 0) return dataFromDb;
+
+                const savedData = localStorage.getItem('scheduleData');
+                if (savedData) return JSON.parse(savedData);
+
+                return [];
+            } catch (error) {
+                console.error('Error loading schedule data:', error);
+                return [];
+            }
+        }
+
+        function extractAllClasses(scheduleData) {
+            const classes = new Set();
+            scheduleData.forEach(row => {
+                // نبدأ من الفهرس 2 لأن 0 و 1 هما المادة والأستاذ
+                for (let i = 2; i < row.length; i++) {
+                    const cell = row[i];
+                    if (cell) {
+                        const matches = cell.match(/\d+[م]\d+/g);
+                        if (matches) matches.forEach(match => classes.add(match));
+                    }
+                }
+            });
+            return Array.from(classes).sort();
+        }
+
+        function extractAllTeachers(scheduleData) {
+            const teachers = new Map(); // teacher name -> subject
+
+            scheduleData.forEach(row => {
+                const subject = (row[0] || '').trim();
+                const teacher = (row[1] || '').trim();
+                if (teacher) {
+                    if (!teachers.has(teacher)) {
+                        teachers.set(teacher, subject);
+                    }
+                }
+            });
+            return Array.from(teachers.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+        }
+
+        function generateAllSchedules() {
+            const container = document.getElementById('schedulesContainer');
+            container.innerHTML = '<div class="text-center py-5"><i class="fas fa-spinner fa-spin fa-3x text-primary"></i> <p class="mt-2">جاري معالجة البيانات وتوليد الجداول...</p></div>';
+
+            Promise.all([
+                loadScheduleData(),
+                apiGetState('appSettings').catch(() => null)
+            ]).then(([scheduleData, settingsData]) => {
+                const appSettings = { schoolName: 'متوسطة / ثانوية ....................................', academicYear: '2025 / 2026', ...settingsData };
+
+                if (scheduleData.length === 0) {
+                    container.innerHTML = '<div class="alert alert-warning text-center">لا توجد بيانات متاحة في جدول الحصص. يرجى ملء جدول الحصص أولاً.</div>';
+                    return;
+                }
+
+                const classes = extractAllClasses(scheduleData);
+                if (classes.length === 0) {
+                    container.innerHTML = '<div class="alert alert-info text-center">تم جلب البيانات ولكن لم يتم العثور على أي أقسام مسجلة في الخلايا.</div>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                classes.forEach(className => {
+                    const classWrapper = document.createElement('div');
+                    classWrapper.className = 'official-schedule-container';
+
+                    // الهيدر الرسمي
+                    classWrapper.innerHTML = `
+                        <div class="official-header">
+                            <h2>الجمهورية الجزائرية الديمقراطية الشعبية</h2>
+                            <h3>وزارة التربية الوطنية</h3>
+                            <h2>جدول الحصص الأسبوعي</h2>
+                        </div>
+                        <div class="official-info-row">
+                            <div>المؤسسة: ${appSettings.schoolName}</div>
+                            <div>السنة الدراسية: ${appSettings.academicYear}</div>
+                        </div>
+                        <div class="official-info-row">
+                            <div>القسم: ${className}</div>
+                        </div>
+                    `;
+
+                    // إنشاء الجدول
+                    const table = document.createElement('table');
+                    table.className = 'official-table';
+
+                    // رأس الجدول (الحصص)
+                    let thead = '<thead><tr><th>اليوم / الحصة</th>';
+                    for (let h = 1; h <= 8; h++) thead += `<th>${h}</th>`;
+                    thead += '</tr></thead>';
+                    table.innerHTML = thead;
+
+                    // جسم الجدول (الأيام)
+                    const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+                    const tbody = document.createElement('tbody');
+
+                    days.forEach((dayName, dayIdx) => {
+                        const tr = document.createElement('tr');
+                        const tdDay = document.createElement('td');
+                        tdDay.className = 'day-name';
+                        tdDay.innerText = dayName;
+                        tr.appendChild(tdDay);
+
+                        for (let hour = 1; hour <= 8; hour++) {
+                            const tdHour = document.createElement('td');
+
+                            // البحث عن المادة والأستاذ لهذا القسم في هذا الوقت
+                            // العمود = 2 + (اليوم * 8) + (الحصة - 1)
+                            const colIdx = 2 + (dayIdx * 8) + (hour - 1);
+
+                            let cellHtml = '';
+                            scheduleData.forEach(row => {
+                                if (row[colIdx] && row[colIdx].includes(className)) {
+                                    cellHtml = `
+                                        <div class="cell-content">
+                                            <div class="cell-subject">${row[0]}</div>
+                                            <div class="cell-teacher">${row[1]}</div>
+                                        </div>
+                                    `;
+                                }
+                            });
+
+                            tdHour.innerHTML = cellHtml;
+                            tr.appendChild(tdHour);
+                        }
+                        tbody.appendChild(tr);
+                    });
+
+                    table.appendChild(tbody);
+                    classWrapper.appendChild(table);
+                    container.appendChild(classWrapper);
+                });
+            });
+        }
+
+        function generateAllTeachersSchedules() {
+            const container = document.getElementById('schedulesContainer');
+            container.innerHTML = '<div class="text-center py-5"><i class="fas fa-spinner fa-spin fa-3x text-primary"></i> <p class="mt-2">جاري معالجة البيانات وتوليد جداول الأساتذة...</p></div>';
+
+            Promise.all([
+                loadScheduleData(),
+                apiGetState('appSettings').catch(() => null)
+            ]).then(([scheduleData, settingsData]) => {
+                const appSettings = { schoolName: 'متوسطة / ثانوية ....................................', academicYear: '2025 / 2026', ...settingsData };
+
+                if (scheduleData.length === 0) {
+                    container.innerHTML = '<div class="alert alert-warning text-center">لا توجد بيانات متاحة في جدول الحصص. يرجى ملء جدول الحصص أولاً.</div>';
+                    return;
+                }
+
+                const teachersList = extractAllTeachers(scheduleData);
+                if (teachersList.length === 0) {
+                    container.innerHTML = '<div class="alert alert-info text-center">لم يتم العثور على أي أساتذة مسجلين في جدول الحصص.</div>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                teachersList.forEach(([teacherName, teacherSubject]) => {
+                    const classWrapper = document.createElement('div');
+                    classWrapper.className = 'official-schedule-container';
+
+                    // استخراج صفوف هذا الأستاذ
+                    const teacherRows = scheduleData.filter(row => (row[1] || '').trim() === teacherName);
+
+                    // الهيدر الرسمي
+                    classWrapper.innerHTML = `
+                        <div class="official-header">
+                            <h2>الجمهورية الجزائرية الديمقراطية الشعبية</h2>
+                            <h3>وزارة التربية الوطنية</h3>
+                            <h2>جدول الحصص الأسبوعي للأستاذ</h2>
+                        </div>
+                        <div class="official-info-row">
+                            <div>المؤسسة: ${appSettings.schoolName}</div>
+                            <div>السنة الدراسية: ${appSettings.academicYear}</div>
+                        </div>
+                        <div class="official-info-row">
+                            <div>الأستاذ(ة): <span class="fw-bold">${teacherName}</span></div>
+                            <div>المادة: <span class="fw-bold text-danger">${teacherSubject}</span></div>
+                        </div>
+                    `;
+
+                    // إنشاء الجدول
+                    const table = document.createElement('table');
+                    table.className = 'official-table';
+
+                    // رأس الجدول
+                    let thead = '<thead><tr><th>اليوم / الحصة</th>';
+                    for (let h = 1; h <= 8; h++) {
+                        if (h === 4) {
+                            thead += `<th>${h}</th><th class="rest-column bg-light">راحة</th>`;
+                        } else {
+                            thead += `<th>${h}</th>`;
+                        }
+                    }
+                    thead += '</tr></thead>';
+                    table.innerHTML = thead;
+
+                    // جسم الجدول
+                    const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+                    const tbody = document.createElement('tbody');
+
+                    days.forEach((dayName, dayIdx) => {
+                        const tr = document.createElement('tr');
+                        const tdDay = document.createElement('td');
+                        tdDay.className = 'day-name';
+                        tdDay.innerText = dayName;
+                        tr.appendChild(tdDay);
+
+                        for (let hour = 1; hour <= 8; hour++) {
+                            const tdHour = document.createElement('td');
+                            const colIdx = 2 + (dayIdx * 8) + (hour - 1);
+
+                            let cellHtml = '';
+                            let assignedClasses = [];
+
+                            teacherRows.forEach(row => {
+                                const cellVal = (row[colIdx] || '').trim();
+                                if (cellVal) assignedClasses.push(cellVal);
+                            });
+
+                            if (assignedClasses.length > 0) {
+                                cellHtml = `
+                                    <div class="cell-content">
+                                        <div class="cell-subject text-danger" style="font-size:11px;">${assignedClasses.join('<br>')}</div>
+                                    </div>
+                                `;
+                            }
+
+                            tdHour.innerHTML = cellHtml;
+                            tr.appendChild(tdHour);
+
+                            // استراحة منتصف النهار
+                            if (hour === 4) {
+                                const tdRest = document.createElement('td');
+                                tdRest.className = 'rest-column bg-light border-start-0 border-end-0';
+                                tr.appendChild(tdRest);
+                            }
+                        }
+                        tbody.appendChild(tr);
+                    });
+
+                    table.appendChild(tbody);
+                    classWrapper.appendChild(table);
+                    container.appendChild(classWrapper);
+                });
+            });
+        }
+
+
+        async function sendAllToParents() {
+            if (!confirm('هل أنت متأكد من إرسال جميع الجداول لأولياء الأمور؟')) return;
+
+            const scheduleData = await loadScheduleData();
+            const classes = extractAllClasses(scheduleData);
+
+            let successCount = 0;
+            let errorCount = 0;
+
+            for (const className of classes) {
+                try {
+                    const res = await fetch(`${API_URL}/weekly-distribution/send`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            classId: className,
+                            subject: 'الجدول الأسبوعي لقسم ابنكم',
+                            body: 'يرجى الاطلاع على الجدول الأسبوعي.'
+                        })
+                    });
+                    if (res.ok) successCount++; else errorCount++;
+                } catch { errorCount++; }
+            }
+
+            alert(`اكتملت العملية: تم إرسال ${successCount} جداول، وحدث خطأ في ${errorCount}`);
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+            document.getElementById('user-display-name').textContent = currentUser.name;
+            document.getElementById('user-role-badge').textContent = currentUser.role === 'admin' ? 'مدير' : 'أستاذ';
+        });
+    </script>
+</body>
+
+</html>
+
+</html>

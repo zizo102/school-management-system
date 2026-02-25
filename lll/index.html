@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="دفتر المراسلة الإلكتروني - نظام رقمي متكامل للتواصل بين المؤسسة التربوية وأولياء الأمور في الجزائر">
+    <title>دفتر المراسلة الإلكتروني | نظام التواصل المدرسي</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ── Navbar ── -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="brand-icon"><i class="fas fa-book-open"></i></div>
+                دفتر المراسلة الإلكتروني
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navLinks">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navLinks">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#"><i class="fas fa-home ms-1"></i>
+                            الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features"><i class="fas fa-star ms-1"></i>
+                            المميزات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services"><i class="fas fa-layer-group ms-1"></i>
+                            الوحدات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about"><i class="fas fa-info-circle ms-1"></i> عن
+                            النظام</a></li>
+                </ul>
+                <a href="login.html" class="btn btn-nav-login ms-2">
+                    <i class="fas fa-sign-in-alt ms-2"></i> دخول المنصة
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══════════════ Hero ══════════════ -->
+    <section class="hero-section">
+        <div class="container position-relative" style="z-index:2;">
+            <div class="row align-items-center g-5">
+
+                <!-- Left Content -->
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-tag">
+                        <i class="fas fa-shield-alt"></i>
+                        النظام الرسمي لإدارة التواصل المدرسي
+                    </div>
+                    <h1 class="hero-h1">
+                        دفتر المراسلة<br>
+                        <em>الإلكتروني</em><br>
+                        للمؤسسات التربوية
+                    </h1>
+                    <p class="hero-p">
+                        نظام رقمي متكامل يُحوّل التواصل التقليدي بين المدرسة وأولياء الأمور إلى منصة ذكية وسريعة لمتابعة
+                        الغيابات، النقاط، والمراسلات في الوقت الفعلي.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="login.html" class="btn-cta btn-cta-primary">
+                            <i class="fas fa-sign-in-alt"></i> الدخول للمنصة
+                        </a>
+                        <a href="#features" class="btn-cta btn-cta-outline">
+                            <i class="fas fa-play-circle"></i> اكتشف المزيد
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="h-stat">
+                            <span class="h-stat-num" data-count="500">0</span>
+                            <span class="h-stat-lbl">مؤسسة تعليمية</span>
+                        </div>
+                        <div class="h-stat">
+                            <span class="h-stat-num" data-count="50">0K+</span>
+                            <span class="h-stat-lbl">طالب مسجّل</span>
+                        </div>
+                        <div class="h-stat">
+                            <span class="h-stat-num" data-count="2">0K+</span>
+                            <span class="h-stat-lbl">أستاذ ومدير</span>
+                        </div>
+                        <div class="h-stat">
+                            <span class="h-stat-num" data-count="99">0%</span>
+                            <span class="h-stat-lbl">نسبة الرضا</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual -->
+                <div class="col-lg-6 d-none d-lg-block">
+                    <div class="hero-visual">
+                        <div class="hero-card">
+                            <div class="hero-card-header">
+                                <div class="hero-card-ico"><i class="fas fa-bell"></i></div>
+                                <div>
+                                    <div class="hero-card-title">إشعار جديد لولي الأمر</div>
+                                    <div class="hero-card-sub">منذ دقيقتين · تلقائي</div>
+                                </div>
+                                <span class="ms-auto" style="
+                background:rgba(20,184,166,0.15);color:#0d9488;
+                border:1px solid rgba(20,184,166,0.3);
+                border-radius:50px;padding:4px 12px;font-size:0.78rem;font-weight:700;
+              ">جديد</span>
+                            </div>
+
+                            <div class="hero-msg-item">
+                                <div class="hero-msg-dot" style="background:#10b981;box-shadow:0 0 8px #10b981;"></div>
+                                <span class="hero-msg-txt">تم تسجيل حضور — قسم 4أ</span>
+                                <i class="fas fa-check-circle hero-msg-ico" style="color:#10b981;"></i>
+                            </div>
+                            <div class="hero-msg-item">
+                                <div class="hero-msg-dot" style="background:#f59e0b;box-shadow:0 0 8px #f59e0b;"></div>
+                                <span class="hero-msg-txt">غياب غير مبرر — 3 طلاب · قسم 5ب</span>
+                                <i class="fas fa-exclamation-circle hero-msg-ico" style="color:#f59e0b;"></i>
+                            </div>
+                            <div class="hero-msg-item">
+                                <div class="hero-msg-dot" style="background:#0e7f7f;box-shadow:0 0 8px #0e7f7f;"></div>
+                                <span class="hero-msg-txt">رسالة جديدة من ولي أمر — قسم 3ج</span>
+                                <i class="fas fa-envelope hero-msg-ico" style="color:#0e7f7f;"></i>
+                            </div>
+                            <div class="hero-msg-item">
+                                <div class="hero-msg-dot" style="background:#7c3aed;box-shadow:0 0 8px #7c3aed;"></div>
+                                <span class="hero-msg-txt">نقطة جديدة مُسجّلة — تربية بدنية / 18.5</span>
+                                <i class="fas fa-star hero-msg-ico" style="color:#7c3aed;"></i>
+                            </div>
+                        </div>
+
+                        <!-- Mini Card -->
+                        <div class="hero-mini-card">
+                            <div style="
+              width:42px;height:42px;border-radius:11px;
+              background:linear-gradient(135deg,#0e7f7f,#14b8a6);
+              display:flex;align-items:center;justify-content:center;
+              color:#fff;font-size:1.1rem;flex-shrink:0;
+              box-shadow:0 6px 16px rgba(14,127,127,0.35);
+            "><i class="fas fa-chart-bar"></i></div>
+                            <div>
+                                <div class="hero-mini-num">94.5%</div>
+                                <div class="hero-mini-lbl">معدل الحضور<br>هذا الأسبوع</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════ Features ══════════════ -->
+    <section id="features" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="section-tag"><i class="fas fa-star"></i> لماذا نظامنا؟</div>
+                <h2 class="section-h2">كل ما تحتاجه في دفتر مراسلة واحد</h2>
+                <p class="section-p mx-auto">نقدم بديلاً رقمياً حديثاً للتواصل المدرسي التقليدي يوفر الوقت ويضمن متابعة
+                    لحظية دقيقة</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="feat-card">
+                        <div class="feat-ico feat-ico-teal"><i class="fas fa-bell"></i></div>
+                        <h5>إشعارات فورية للأولياء</h5>
+                        <p>يتلقى ولي الأمر إشعاراً فورياً عند تسجيل غياب أو تأخّر ابنه أو عند إضافة ملاحظة سلوكية دون أي
+                            تأخير.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feat-card">
+                        <div class="feat-ico feat-ico-em"><i class="fas fa-chart-line"></i></div>
+                        <h5>متابعة النقاط والمعدلات</h5>
+                        <p>يطّلع الأولياء على نقاط أبنائهم لحظةً بلحظة فور رصدها من طرف الأساتذة، مع ملاحظات تربوية
+                            واضحة.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feat-card">
+                        <div class="feat-ico feat-ico-amber"><i class="fas fa-shield-alt"></i></div>
+                        <h5>أمان المعلومات والبيانات</h5>
+                        <p>نظام آمن يحمي بيانات الطلاب وعائلاتهم، مع إدارة صلاحيات دقيقة لكل مستخدم (مدير / أستاذ / ولي
+                            أمر).</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feat-card">
+                        <div class="feat-ico feat-ico-teal"><i class="fas fa-calendar-check"></i></div>
+                        <h5>سجل الغيابات الرقمي</h5>
+                        <p>يُحلّ محل السجل الورقي التقليدي بسجل رقمي قابل للبحث والتصفية والتصدير، مع دعم تبرير الغيابات
+                            إلكترونياً.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feat-card">
+                        <div class="feat-ico feat-ico-violet"><i class="fas fa-comments"></i></div>
+                        <h5>قناة مراسلة منظّمة</h5>
+                        <p>تواصل مدروس وآمن بين الأولياء والأساتذة تحت إشراف الإدارة، مع أرشفة كل المراسلات لمرجعية
+                            مستقبلية.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feat-card">
+                        <div class="feat-ico feat-ico-navy"><i class="fas fa-file-import"></i></div>
+                        <h5>استيراد البيانات من إكسل</h5>
+                        <p>يمكن للمدير استيراد قوائم الطلاب مباشرةً من ملفات Excel مما يوفر الوقت ويتجنب الإدخال اليدوي
+                            المضني.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════ Services / Modules ══════════════ -->
+    <section id="services" class="section section-alt">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="section-tag"><i class="fas fa-layer-group"></i> وحدات النظام</div>
+                <h2 class="section-h2">ثلاثة أدوار، نظام واحد متكامل</h2>
+                <p class="section-p mx-auto">تم تصميم النظام ليخدم المدير، الأستاذ، وولي الأمر بواجهات ووظائف مخصصة لكل
+                    دور</p>
+            </div>
+            <div class="row g-4">
+
+                <!-- Admin -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="svc-card">
+                        <div class="svc-head" style="background:#f0fdfa;">
+                            <div class="svc-ico" style="background:linear-gradient(135deg,#0e7f7f,#14b8a6);">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                        </div>
+                        <div class="svc-body">
+                            <h5>وحدة الإدارة</h5>
+                            <p>إدارة كاملة للطلاب والحسابات، إضافة الأساتذة وتعيين أقسامهم، مراقبة المراسلات بين
+                                الأولياء والأساتذة، وتسجيل الغيابات العامة مع الإشعار الفوري.</p>
+                            <a href="login.html" class="svc-link">ادخل كمدير <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="svc-card">
+                        <div class="svc-head" style="background:#ecfdf5;">
+                            <div class="svc-ico" style="background:linear-gradient(135deg,#059669,#34d399);">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                        </div>
+                        <div class="svc-body">
+                            <h5>وحدة الأستاذ</h5>
+                            <p>رصد نقاط وتقييمات الطلاب في أقسامه المسندة، كتابة ملاحظات سلوكية تظهر فورًا لأولياء
+                                الأمور، والاطلاع على مراسلات الأولياء الموجهة إليه.</p>
+                            <a href="login.html" class="svc-link">ادخل كأستاذ <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parent -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="svc-card">
+                        <div class="svc-head" style="background:#fffbeb;">
+                            <div class="svc-ico" style="background:linear-gradient(135deg,#d97706,#fbbf24);">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                        </div>
+                        <div class="svc-body">
+                            <h5>وحدة ولي الأمر</h5>
+                            <p>مشاهدة نقاط ومعدلات الابن، الاطلاع على سجل الغيابات وتبرير الغياب إلكترونياً، وإرسال
+                                مراسلات مدروسة إلى أساتذة الأبناء.</p>
+                            <a href="login.html" class="svc-link">ادخل كولي أمر <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="svc-card">
+                        <div class="svc-head" style="background:#fef2f2;">
+                            <div class="svc-ico" style="background:linear-gradient(135deg,#dc2626,#f87171);">
+                                <i class="fas fa-calendar-times"></i>
+                            </div>
+                        </div>
+                        <div class="svc-body">
+                            <h5>نظام المواظبة</h5>
+                            <p>تسجيل كامل للغيابات والتأخرات مع تصنيف مبرر / غير مبرر، وإرسال إشعار فوري لولي أمر الطالب
+                                عند كل تسجيل.</p>
+                            <a href="login.html" class="svc-link">اكتشف المزيد <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grades -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="svc-card">
+                        <div class="svc-head" style="background:#f5f3ff;">
+                            <div class="svc-ico" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                        </div>
+                        <div class="svc-body">
+                            <h5>نظام النقاط والتقييمات</h5>
+                            <p>رصد نقاط الفروض والاختبارات لكل طالب في كل مادة، مع إمكانية الاطلاع الفوري لأولياء الأمور
+                                على نتائج أبنائهم.</p>
+                            <a href="login.html" class="svc-link">اكتشف المزيد <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="svc-card">
+                        <div class="svc-head" style="background:#e0f2fe;">
+                            <div class="svc-ico" style="background:linear-gradient(135deg,#0284c7,#38bdf8);">
+                                <i class="fas fa-envelope-open-text"></i>
+                            </div>
+                        </div>
+                        <div class="svc-body">
+                            <h5>نظام المراسلات</h5>
+                            <p>قناة رسمية للمراسلة بين الأولياء والأساتذة تحت إشراف الإدارة، مع أرشفة المراسلات وإمكانية
+                                المراجعة في أي وقت.</p>
+                            <a href="login.html" class="svc-link">اكتشف المزيد <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════ About ══════════════ -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="نظام التواصل المدرسي" class="about-img">
+                        <div class="about-badge">
+                            <div>
+                                <div class="about-badge-num">+5</div>
+                                <div class="about-badge-lbl">سنوات<br>خبرة</div>
+                            </div>
+                            <div style="width:1px;height:38px;background:var(--border);"></div>
+                            <div>
+                                <div class="about-badge-num">127</div>
+                                <div class="about-badge-lbl">مؤسسة<br>نشطة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="section-tag"><i class="fas fa-info-circle"></i> عن دفتر المراسلة</div>
+                    <h2 class="section-h2">البديل الرقمي للتواصل المدرسي التقليدي</h2>
+                    <p style="color:var(--text-m);line-height:1.9;margin-bottom:24px;font-size:0.98rem;">
+                        <strong>دفتر المراسلة الإلكتروني</strong> هو نظام متطور يهدف إلى رقمنة التواصل بين المؤسسة
+                        التربوية وأولياء الأمور، مما يضمن سرعة تبادل المعلومات وشفافية كاملة في متابعة مسار التلميذ
+                        الأكاديمي والسلوكي.
+                    </p>
+                    <ul class="check-list">
+                        <li><span class="check-ico"><i class="fas fa-check"></i></span>متوافق مع منظومة التربية الوطنية
+                            الجزائرية</li>
+                        <li><span class="check-ico"><i class="fas fa-check"></i></span>دعم اللغة العربية وواجهة RTL
+                            احترافية</li>
+                        <li><span class="check-ico"><i class="fas fa-check"></i></span>إشعارات فورية بالغياب والنقاط
+                            والملاحظات</li>
+                        <li><span class="check-ico"><i class="fas fa-check"></i></span>تبرير الغياب إلكترونياً وفق
+                            القانون 08-04</li>
+                        <li><span class="check-ico"><i class="fas fa-check"></i></span>واجهة بسيطة تناسب جميع الفئات
+                            العمرية</li>
+                    </ul>
+                    <a href="login.html" class="btn-cta btn-cta-primary d-inline-flex mt-4"
+                        style="font-size:0.92rem;padding:12px 28px;">
+                        <i class="fas fa-sign-in-alt"></i> ادخل إلى المنصة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════ CTA ══════════════ -->
+    <section class="cta-section">
+        <div class="container text-center position-relative" style="z-index:2;">
+            <div class="section-tag d-inline-flex mb-3"
+                style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.85);border-color:rgba(255,255,255,0.15);">
+                <i class="fas fa-rocket"></i> ابدأ الآن
+            </div>
+            <h2 style="color:#fff;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;margin-bottom:12px;">
+                حوّل تواصلك المدرسي إلى رقمي اليوم
+            </h2>
+            <p style="color:rgba(255,255,255,0.65);font-size:1rem;max-width:520px;margin:0 auto 36px;line-height:1.85;">
+                انضم إلى مئات المؤسسات التربوية التي اعتمدت نظامنا وحسّنت جودة التواصل مع أولياء الأمور
+            </p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="register.html" class="btn-cta"
+                    style="background:#fff;color:var(--teal-800);padding:13px 30px;font-size:0.95rem;box-shadow:0 8px 28px rgba(0,0,0,0.2);">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب
+                </a>
+                <a href="login.html" class="btn-cta btn-cta-outline" style="padding:12px 28px;font-size:0.95rem;">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════ Footer ══════════════ -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand-name">
+                        <div class="footer-brand-ico"><i class="fas fa-book-open"></i></div>
+                        دفتر المراسلة الإلكتروني
+                    </div>
+                    <p>نظام رقمي متكامل لتحسين التواصل بين المؤسسة التربوية وأولياء الأمور في الجزائر.</p>
+                    <div class="socials">
+                        <a href="#" class="social-btn" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-btn" aria-label="تيليغرام"><i class="fab fa-telegram-plane"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="footer-title">التنقل</h6>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-left"></i> المميزات</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> الوحدات</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-left"></i> عن النظام</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="footer-title">الوحدات</h6>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> وحدة الإدارة</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> وحدة الأستاذ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> وحدة الولي</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> نظام الإشعارات</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6 class="footer-title">تواصل معنا</h6>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> contact@carnetsco.dz</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +213 555 123 456</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> الجزائر العاصمة، الجزائر</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <p class="footer-copy mb-0">© 2026 دفتر المراسلة الإلكتروني · جميع الحقوق محفوظة</p>
+                <p class="footer-copy mb-0">مُطوَّر لخدمة التعليم الجزائري <i class="fas fa-heart"
+                        style="color:#14b8a6;margin:0 4px;"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            document.getElementById('mainNav').style.padding = window.scrollY > 40 ? '0' : '0';
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const t = document.querySelector(a.getAttribute('href'));
+                if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+            });
+        });
+
+        // Counter animation
+        const counters = document.querySelectorAll('.h-stat-num[data-count]');
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const target = parseInt(el.dataset.count);
+                const suffix = el.textContent.replace(/[0-9]/g, '');
+                let current = 0;
+                const step = Math.ceil(target / 60);
+                const interval = setInterval(() => {
+                    current = Math.min(current + step, target);
+                    el.textContent = current + suffix;
+                    if (current >= target) clearInterval(interval);
+                }, 20);
+                obs.unobserve(el);
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => obs.observe(c));
+    </script>
+</body>
+
+</html>

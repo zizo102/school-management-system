@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="إنشاء حساب جديد في دفتر المراسلة الإلكتروني">
+    <title>إنشاء حساب | دفتر المراسلة الإلكتروني</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- الجانب الأيسر (تصويري) -->
+    <div class="auth-side-left">
+        <div class="auth-side-logo">
+            <div class="auth-side-logo-ico"><i class="fas fa-book-open"></i></div>
+            <div>
+                <div class="auth-side-logo-name">دفتر المراسلة</div>
+                <div class="auth-side-logo-sub">الإلكتروني</div>
+            </div>
+        </div>
+
+        <h2 class="auth-side-h">انضم إلى منصة التواصل المدرسي الرقمية</h2>
+        <p class="auth-side-p">سجّل حسابك لتبدأ متابعة أبنائك لحظةً بلحظة من أي مكان وفي أي وقت.</p>
+
+        <ul class="auth-feature-list">
+            <li><i class="fas fa-user-check"></i> التسجيل مجاني ويستغرق دقيقة</li>
+            <li><i class="fas fa-link"></i> ربط الحساب بملف الابن تلقائياً</li>
+            <li><i class="fas fa-bell"></i> استلم الإشعارات فور تسجيلها</li>
+            <li><i class="fas fa-mobile-alt"></i> متاح من أي جهاز ومتصفح</li>
+            <li><i class="fas fa-lock"></i> بياناتك محمية وخصوصيتك مضمونة</li>
+        </ul>
+    </div>
+
+    <!-- الجانب الأيمن (النموذج) -->
+    <div class="auth-side-right" style="overflow-y:auto;align-items:flex-start;padding-top:60px;padding-bottom:60px;">
+        <a href="index.html" class="auth-back">
+            <i class="fas fa-arrow-right"></i> العودة للرئيسية
+        </a>
+
+        <div class="auth-form-box" style="margin:auto;">
+            <h1 class="auth-form-h">إنشاء حساب جديد</h1>
+            <p class="auth-form-p">انضم إلى دفتر المراسلة الإلكتروني</p>
+
+            <!-- تنبيه -->
+            <div id="registerAlert" class="form-alert form-alert-err" style="display:none;">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="registerAlertMsg"></span>
+            </div>
+
+            <form id="registerForm" novalidate>
+
+                <!-- الاسم -->
+                <div class="form-field">
+                    <label for="fullName">الاسم الكامل</label>
+                    <div class="field-wrap">
+                        <i class="fas fa-user field-icon"></i>
+                        <input type="text" id="fullName" class="field-input" placeholder="أدخل اسمك الكامل"
+                            autocomplete="name" required>
+                    </div>
+                </div>
+
+                <!-- البريد -->
+                <div class="form-field">
+                    <label for="regEmail">البريد الإلكتروني</label>
+                    <div class="field-wrap">
+                        <i class="fas fa-envelope field-icon"></i>
+                        <input type="email" id="regEmail" class="field-input" placeholder="example@mail.com"
+                            autocomplete="email" required>
+                    </div>
+                </div>
+
+                <!-- نوع الحساب -->
+                <div class="form-field">
+                    <label for="regRole">نوع الحساب</label>
+                    <div class="field-wrap">
+                        <i class="fas fa-user-tag field-icon"></i>
+                        <select id="regRole" class="field-select" required onchange="handleRole(this.value)">
+                            <option value="">اختر نوع الحساب</option>
+                            <option value="parent">أولياء الأمور</option>
+                            <option value="teacher">أستاذ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- قسم الأبناء -->
+                <div id="childrenSection" class="children-box" style="display:none;">
+                    <div class="children-box-title">
+                        <i class="fas fa-child"></i> ربط الأبناء بحسابك
+                    </div>
+                    <div class="children-info">
+                        <i class="fas fa-info-circle" style="margin-left:5px;"></i>
+                        أدخل <strong>الرقم المدرسي</strong> و<strong>الاسم الأول</strong> لكل ابن كما هو مسجل في
+                        المؤسسة.
+                    </div>
+                    <div id="childrenContainer">
+                        <div class="child-row">
+                            <input type="text" class="field-input child-number" placeholder="الرقم المدرسي">
+                            <input type="text" class="field-input child-name" placeholder="الاسم الأول">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add-child mt-1" id="addAnotherChildBtn">
+                        <i class="fas fa-plus"></i> إضافة ابن آخر
+                    </button>
+                </div>
+
+                <!-- كلمة المرور -->
+                <div class="form-field">
+                    <label for="regPassword">كلمة المرور</label>
+                    <div class="field-wrap">
+                        <i class="fas fa-lock field-icon"></i>
+                        <input type="password" id="regPassword" class="field-input" placeholder="6 أحرف على الأقل"
+                            required style="padding-left:44px;">
+                        <button type="button" class="field-toggle" onclick="togglePw('regPassword',this)"
+                            aria-label="إظهار">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="pw-strength" id="pwStrength" style="display:none;">
+                        <div class="pw-bars">
+                            <div class="pw-bar" id="pb1"></div>
+                            <div class="pw-bar" id="pb2"></div>
+                            <div class="pw-bar" id="pb3"></div>
+                            <div class="pw-bar" id="pb4"></div>
+                        </div>
+                        <span class="pw-lbl" id="pwLbl"></span>
+                    </div>
+                </div>
+
+                <!-- تأكيد كلمة المرور -->
+                <div class="form-field">
+                    <label for="confirmPassword">تأكيد كلمة المرور</label>
+                    <div class="field-wrap">
+                        <i class="fas fa-lock field-icon"></i>
+                        <input type="password" id="confirmPassword" class="field-input"
+                            placeholder="أعد إدخال كلمة المرور" required style="padding-left:44px;">
+                        <button type="button" class="field-toggle" onclick="togglePw('confirmPassword',this)"
+                            aria-label="إظهار">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- زر التسجيل -->
+                <button type="submit" class="btn-auth btn-auth-green" id="registerBtn">
+                    <i class="fas fa-check-circle"></i> إنشاء الحساب
+                </button>
+            </form>
+
+            <div class="auth-switch">
+                لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        function togglePw(id, btn) {
+            const inp = document.getElementById(id);
+            const ico = btn.querySelector('i');
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+            ico.className = inp.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+        }
+
+        function handleRole(role) {
+            const sec = document.getElementById('childrenSection');
+            if (role === 'parent') {
+                sec.style.display = 'block';
+                sec.style.animation = 'slideDown 0.25s ease';
+            } else {
+                sec.style.display = 'none';
+            }
+        }
+
+        // Password strength
+        document.getElementById('regPassword').addEventListener('input', function () {
+            const v = this.value, str = document.getElementById('pwStrength');
+            if (!v) { str.style.display = 'none'; return; }
+            str.style.display = 'block';
+            let s = 0;
+            if (v.length >= 6) s++;
+            if (v.length >= 10) s++;
+            if (/[A-Z0-9]/.test(v)) s++;
+            if (/[^A-Za-z0-9]/.test(v)) s++;
+            const colors = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981'];
+            const labels = ['ضعيفة', 'متوسطة', 'جيدة', 'قوية جداً'];
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById('pb' + i).style.background = i <= s ? colors[s - 1] : 'var(--border)';
+            }
+            const lbl = document.getElementById('pwLbl');
+            lbl.textContent = 'قوة كلمة المرور: ' + (labels[s - 1] || '');
+            lbl.style.color = colors[s - 1] || 'var(--text-m)';
+        });
+
+        // Add child row
+        document.getElementById('addAnotherChildBtn').addEventListener('click', function () {
+            const container = document.getElementById('childrenContainer');
+            const row = document.createElement('div');
+            row.className = 'child-row';
+            row.innerHTML = `
+      <input type="text" class="field-input child-number" placeholder="الرقم المدرسي">
+      <input type="text" class="field-input child-name" placeholder="الاسم الأول">
+    `;
+            row.style.animation = 'slideDown 0.25s ease';
+            container.appendChild(row);
+        });
+
+        function showAlert(msg, type = 'err') {
+            const el = document.getElementById('registerAlert');
+            el.className = `form-alert form-alert-${type}`;
+            el.querySelector('i').className = type === 'err' ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+            document.getElementById('registerAlertMsg').textContent = msg;
+            el.style.display = 'flex';
+        }
+
+        function setLoading(on) {
+            const b = document.getElementById('registerBtn');
+            b.innerHTML = on ? '<span class="spinner"></span> جاري الإنشاء...' : '<i class="fas fa-check-circle"></i> إنشاء الحساب';
+            b.disabled = on;
+        }
+    </script>
+</body>
+
+</html>

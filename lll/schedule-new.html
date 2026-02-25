@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول الحصص المتطور | دفتر المراسلة الإلكتروني</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-add {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-save {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-print {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-reset {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-export {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .btn-import {
+            background-color: #ffc107;
+            color: #000;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            text-align: center;
+            min-width: 1500px;
+        }
+
+        .schedule-table th, .schedule-table td {
+            padding: 5px 8px;
+            border: 1px solid #000;
+        }
+
+        .schedule-table thead tr:first-child th {
+            color: white;
+            padding: 8px;
+        }
+
+        .schedule-table thead tr:nth-child(2) th {
+            background-color: #ddd;
+            font-size: 10px;
+            padding: 5px;
+        }
+
+        .schedule-table tbody td:first-child,
+        .schedule-table tbody td:nth-child(2) {
+            background-color: #f2f2f2;
+            width: 100px;
+            font-weight: bold;
+        }
+
+        .schedule-table tbody td:not(:first-child):not(:nth-child(2)) {
+            background-color: #fff;
+        }
+
+        .schedule-table tbody td:not(:first-child):not(:nth-child(2)):empty {
+            background-color: #f9f9f9;
+        }
+
+        .day-header {
+            color: white;
+            padding: 8px;
+        }
+
+        .sunday-header { background-color: #70ad47; }
+        .monday-header { background-color: #c65911; }
+        .tuesday-header { background-color: #2f75b5; }
+        .wednesday-header { background-color: #bf8f00; }
+        .thursday-header { background-color: #7b7b7b; }
+
+        .col-sunday { background-color: #a9d08e; }
+        .col-monday { background-color: #f4b084; }
+        .col-tuesday { background-color: #9bc2e6; }
+        .col-wednesday { background-color: #ffd966; }
+        .col-thursday { background-color: #bfbfbf; }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: none;
+            z-index: 1000;
+        }
+
+        @media print {
+            .controls, .notification {
+                display: none !important;
+            }
+            .table-container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <i class="fas fa-graduation-cap me-2"></i>دفتر المراسلة الإلكتروني
+            </a>
+            <div class="d-flex align-items-center">
+                <div class="dropdown">
+                    <button class="btn btn-light dropdown-toggle rounded-pill px-4 py-2 shadow-sm d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+                        <span class="badge bg-primary-subtle text-primary border border-primary border-opacity-25 me-2" id="user-role-badge" style="font-size:0.8rem;">دور</span>
+                        <i class="fas fa-user-circle me-2 text-primary"></i> <span id="user-display-name" class="fw-bold">جار التحميل...</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                        <li><a class="dropdown-item py-2" href="dashboard.html"><i class="fas fa-tachometer-alt ms-2 text-muted"></i> لوحة التحكم</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><button class="dropdown-item py-2 text-danger" onclick="logout()"><i class="fas fa-sign-out-alt ms-2"></i> تسجيل الخروج</button></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- الشريط الجانبي -->
+            <div class="col-md-3 col-lg-2 sidebar bg-white shadow-sm pt-4">
+                <ul class="nav flex-column sidebar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i> <span>الرئيسية</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="admin">
+                        <a class="nav-link" href="dashboard.html" data-target="admin-students">
+                            <i class="fas fa-user-graduate"></i> <span>إدارة الطلاب</span>
+                        </a>
+                    </li>
+                    <li class="nav-item auth-item" data-roles="admin">
+                        <a class="nav-link active" href="schedule.html">
+                            <i class="fas fa-calendar-alt"></i> <span>جدول الحصص</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- المحتوى الرئيسي -->
+            <div class="col-md-9 col-lg-10 main-content pb-5">
+                <!-- عنوان الصفحة -->
+                <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+                    <h3 class="fw-bold text-dark"><i class="fas fa-calendar-alt ms-2 text-primary"></i>جدول الحصص المتطور</h3>
+                </div>
+
+                <!-- أزرار التحكم -->
+                <div class="controls">
+                    <button class="btn btn-add" onclick="addNewRow()">➕ إضافة صف جديد</button>
+                    <button class="btn btn-save" onclick="saveData()">💾 حفظ التعديلات</button>
+                    <button class="btn btn-print" onclick="window.print()">🖨️ طباعة / PDF</button>
+                    <button class="btn btn-export" onclick="exportJSONData()">📤 تصدير بيانات (JSON)</button>
+                    <label class="btn btn-import">
+                        📥 استيراد بيانات (JSON)
+                        <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importJSONFile(event)">
+                    </label>
+                    <button class="btn btn-reset" onclick="resetData()">🗑️ تصفير الجدول</button>
+                </div>
+
+                <div id="saveMsg" class="notification">تم حفظ البيانات بنجاح! ✅</div>
+
+                <!-- جدول الحصص -->
+                <div class="table-container">
+                    <table id="scheduleTable" class="schedule-table">
+                        <colgroup>
+                            <col span="2" style="background-color: #e7e6e6;">
+                            <col span="8" class="col-sunday">
+                            <col span="8" class="col-monday">
+                            <col span="8" class="col-tuesday">
+                            <col span="8" class="col-wednesday">
+                            <col span="8" class="col-thursday">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th colspan="2" style="background-color: #fff;">البيانات</th>
+                                <th colspan="8" class="sunday-header">الأحد</th>
+                                <th colspan="8" class="monday-header">الاثنين</th>
+                                <th colspan="8" class="tuesday-header">الثلاثاء</th>
+                                <th colspan="8" class="wednesday-header">الأربعاء</th>
+                                <th colspan="8" class="thursday-header">الخميس</th>
+                            </tr>
+                            <tr class="sub-header">
+                                <th>المادة</th>
+                                <th>الأستاذ(ة)</th>
+                                <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th>
+                                <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th>
+                                <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th>
+                                <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th>
+                                <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleTableBody">
+                            <!-- سيتم ملء البيانات هنا بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // تعريف رابط API
+        const HOSTED_BACKEND_URL = '';
+        let API_URL = '';
+
+        if (HOSTED_BACKEND_URL) {
+            API_URL = HOSTED_BACKEND_URL;
+        } else {
+            let origin = window.location.origin;
+            if (origin === 'null' || origin.includes('file://')) {
+                API_URL = 'http://127.0.0.1:3000/api';
+            } else if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
+                API_URL = 'http://127.0.0.1:3000/api';
+            } else {
+                API_URL = origin + '/api';
+            }
+        }
+
+        // دوال API للتعامل مع البيانات
+        async function apiGetState(key) {
+            try {
+                const response = await fetch(`${API_URL}/state/${encodeURIComponent(key)}`);
+                if (!response.ok) return null;
+                const data = await response.json();
+                return data?.value ?? null;
+            } catch {
+                return null;
+            }
+        }
+
+        async function apiSetState(key, value) {
+            try {
+                await fetch(`${API_URL}/state/${encodeURIComponent(key)}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ value })
+                });
+            } catch {}
+        }
+
+        // البيانات الأصلية
+        const originalDataArray = [
+            ["عربية", "صحراوي سهام", "", "1م4", "4م1", "", "", "6م1", "", "1م1", "", "", "", "", "", "", "", "", "", "", "1م4", "", "4م1", "5م1", "", "1م4", "2م4", "1م4", "6م1", "", "1م4", "5م1", "4م2", "", "", "2م4", "4م2", "", "", "", "", ""],
+            ["عربية", "عاشور", "", "4م2", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "1م2", "", "", "", "", "", "", "1م1", "", "6م1", "", "5م1", "4م2", "", "", "", "", "", "2م4", "4م2", "", ""],
+            ["عربية", "زكراوي زرفة", "", "", "1م2", "", "", "1م2", "1م1", "1م1", "", "", "", "", "", "", "", "", "", "", "", "3م1", "3م2", "4م1", "2م3", "", "", "1م1", "1م2", "1م2", "3م3", "2م4", "1م4", "5م1", "4م2", "", "2م2", "1م3", "2م2", "1م1", "", "", ""],
+            ["عربية", "زبان جميلة", "", "", "4م1", "3م1", "3م1", "3م2", "", "3م1", "", "", "", "", "", "", "", "", "", "", "", "2م1", "", "1م2", "2م1", "", "", "1م1", "3م2", "3م1", "1م4", "1م1", "1م2", "3م2", "", "2م2", "1م3", "2م1", "2م1", "1م2", "1م1", "", ""],
+            ["عربية", "زرقال أمال", "", "", "2م1", "5م1", "2م2", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "2م1", "", "", "2م3", "2م2", "", "2م1", "2م2", "2م1", "2م4", "2م4", "2م4", "", "", "2م2", "1م3", "2م1", "2م1", "1م2", "1م1", "", ""],
+            ["رياضيات", "كريز روميسة", "", "", "", "1م4", "1م4", "2م4", "", "4م1", "", "", "1م4", "", "1م4", "2م4", "", "", "", "", "4م4", "4م4", "2م4", "4م1", "", "", "", "1م4", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["رياضيات", "شعلال رضا", "", "", "", "", "", "1م3", "", "1م3", "", "", "", "1م3", "", "1م3", "2م3", "", "", "", "3م3", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["رياضيات", "رواعي رندة", "", "", "", "", "3م2", "", "3م1", "", "", "", "", "3م2", "3م2", "", "3م1", "2م1", "", "", "2م1", "3م1", "", "2م1", "", "", "3م1", "", "2م1", "3م1", "2م1", "", "", "", "", "", "3م2", "", "2م2", "3م2", "", ""],
+            ["رياضيات", "شتاتيت ياسمين", "", "", "2م2", "", "1م2", "", "", "", "", "", "1م2", "2م2", "1م2", "", "1م1", "", "", "", "", "", "", "4م1", "", "1م1", "", "", "2م2", "1م2", "2م2", "", "3م1", "2م1", "", "", "3م2", "", "2م2", "3م2", "", ""],
+            ["فرنسية", "رسولي ليلى", "", "", "1م3", "2م3", "", "3م3", "", "", "", "", "", "5م1", "3م3", "1م3", "2م3", "", "", "", "", "", "5م1", "5م1", "2م3", "2م3", "", "2م1", "4م1", "", "1م1", "1م4", "", "", "1م4", "", "", "2م3", "3م3", "", "1م3", "3م3"],
+            ["فرنسية", "جلال منال", "", "", "", "", "", "4م1", "", "", "", "", "", "1م4", "", "2م4", "2م4", "", "4م1", "", "", "", "", "", "", "", "", "", "2م1", "1م2", "4م1", "", "2م2", "", "1م1", "2م2", "", "", "1م4", "", "1م4", "4م1", "", ""],
+            ["إنجليزية", "عاشور أحلام", "", "", "1م2", "2م4", "", "1م2", "1م1", "", "", "", "1م4", "2م2", "2م4", "", "", "", "", "", "", "", "", "", "", "", "", "", "1م2", "4م1", "2م2", "", "", "1م1", "2م2", "1م2", "4م2", "3م2", "3م1", "2م2", "", "", ""],
+            ["إنجليزية", "بوجمعة آمال", "", "", "", "", "4م2", "3م1", "3م2", "", "", "", "3م1", "4م2", "3م2", "", "", "", "", "", "1م3", "1م3", "1م3", "1م2", "", "", "", "", "", "3م2", "4م2", "4م1", "3م1", "", "", "4م2", "3م2", "3م1", "2م2", "", "3م1", "4م1"],
+            ["علوم ط", "زواوي سارة", "", "", "3م3", "3م3", "1م4", "1م4", "1م2", "", "", "", "2م3", "2م3", "2م2", "2م2", "", "", "", "", "3م1", "3م1", "3م2", "3م2", "", "", "", "", "", "", "", "", "", "", "", "4م2", "2م3", "", "", "2م2", "", "3م1", ""],
+            ["علوم ط", "كربيز جميلة", "", "", "1م1", "1م1", "", "", "", "1م2", "", "", "", "", "", "", "", "", "", "", "", "3م3", "3م3", "1م1", "1م1", "", "", "", "", "", "", "", "", "1م2", "1م2", "3م1", "1م4", "1م1", "", "5م1", "1م1", "2م1", ""],
+            ["فيزياء", "لمعة نور الدين", "", "", "", "4م2", "", "5م1", "3م2", "", "", "", "4م1", "4م1", "", "", "", "", "", "", "4م1", "4م1", "3م2", "3م2", "", "", "", "", "", "", "", "", "", "", "4م1", "2م3", "4م1", "5م1", "5م1", "", "2م2", "2م2"],
+            ["فيزياء", "كربيز ريحان", "", "1م3", "3م3", "3م3", "1م2", "1م2", "", "", "", "", "2م3", "2م3", "2م2", "2م2", "", "", "", "", "1م2", "1م2", "3م3", "3م3", "", "", "", "", "", "", "", "", "", "", "2م1", "4م2", "6م1", "5م1", "1م2", "", "2م2", ""],
+            ["اجتماعيات", "حمادي اياد", "", "", "4م1", "2م1", "1م1", "4م2", "", "", "", "", "1م4", "", "1م2", "", "2م4", "", "", "", "", "", "2م3", "2م2", "", "", "", "4م1", "3م2", "4م1", "", "", "", "", "", "5م1", "4م2", "1م2", "1م4", "1م1", "3م1", ""],
+            ["اجتماعيات", "حمادي سناء", "", "", "", "", "", "", "", "", "", "", "", "", "", "4م2", "", "2م2", "1م2", "3م2", "", "", "", "4م2", "4م2", "", "", "", "", "", "2م2", "2م2", "", "2م4", "2م3", "", "1م1", "", "1م2", "", "3م2", "1م3", "", ""],
+            ["إعلام آلي", "ناصري خديجة", "", "2م1", "2م1", "", "2م3", "2م3", "", "", "", "", "2م2", "2م1", "1م3", "3م1", "3م2", "", "", "", "", "", "", "", "", "", "", "", "", "", "2م1", "2م2", "2م2", "2م3", "", "2م4", "1م4", "1م4", "", "", ""],
+            ["ت.بدنية", "محمد العيد", "", "1م1", "1م2", "2م1", "2م1", "", "", "", "", "", "3م1", "3م2", "4م1", "4م2", "", "", "", "", "", "", "", "", "", "", "", "", "", "1م4", "1م3", "2م3", "2م4", "", "", "2م4", "2م4", "", "", "", "", "", ""],
+            ["ت.بدنية", "لعبوي فريد", "", "", "", "3م2", "3م2", "", "", "", "", "", "", "", "1م2", "1م2", "", "", "", "4م1", "4م2", "5م1", "", "", "", "", "", "", "2م3", "2م3", "", "", "", "", "", "", "", "3م3", "1م3", "2م3", "2م3", ""]
+        ];
+
+        const tbody = document.getElementById('scheduleTableBody');
+
+        // دالة إنشاء صف HTML بناءً على البيانات
+        function createRow(rowData) {
+            const tr = document.createElement('tr');
+
+            rowData.forEach((cellData, index) => {
+                const td = document.createElement('td');
+                td.innerText = cellData;
+                td.contentEditable = true;
+                td.spellcheck = false;
+                // تطبيق الكلاسات المناسبة لأول خليتين
+                if (index === 0) td.classList.add('subject-col');
+                if (index === 1) td.classList.add('name-col');
+                tr.appendChild(td);
+            });
+            // في حال كانت البيانات أقل من عدد الأعمدة (لأي سبب)، نملأ الباقي بخلايا فارغة
+            const totalColumns = 42; // مادة + اسم + 40 حصة
+            for (let i = rowData.length; i < totalColumns; i++) {
+                const td = document.createElement('td');
+                td.contentEditable = true;
+                tr.appendChild(td);
+            }
+            return tr;
+        }
+
+        // دالة تهيئة الجدول
+        async function initTable() {
+            tbody.innerHTML = ''; // مسح المحتوى الحالي
+
+            // محاولة جلب البيانات المحفوظة من الذاكرة
+            let dataFromDb = await apiGetState('scheduleData');
+            const savedData = localStorage.getItem('scheduleData');
+            let dataToRender = [];
+            if (Array.isArray(dataFromDb) && dataFromDb.length > 0) {
+                dataToRender = dataFromDb;
+                localStorage.setItem('scheduleData', JSON.stringify(dataFromDb));
+            } else if (savedData) {
+                // إذا وجدت بيانات محفوظة، استخدمها
+                dataToRender = JSON.parse(savedData);
+            } else {
+                // إذا لم توجد بيانات، استخدم البيانات الأصلية
+                dataToRender = originalDataArray;
+            }
+            // بناء الجدول
+            dataToRender.forEach(rowData => {
+                const tr = createRow(rowData);
+                tbody.appendChild(tr);
+            });
+        }
+
+        // دالة إضافة صف جديد
+        function addNewRow() {
+            // إنشاء مصفوفة فارغة يحتوي على 42 خانة
+            const emptyRowData = Array(42).fill("");
+            // وضع نصوص افتراضية لأول خليتين لتسهيل التحرير
+            emptyRowData[0] = "مادة جديدة";
+            emptyRowData[1] = "اسم الأستاذ";
+            const tr = createRow(emptyRowData);
+            tbody.appendChild(tr);
+            // التمرير لأسفل الجدول لرؤية الصف الجديد
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+
+        // دالة حفظ البيانات
+        function saveData() {
+            const rows = document.querySelectorAll('tbody tr');
+            const dataToSave = [];
+            rows.forEach(row => {
+                const rowData = [];
+                row.querySelectorAll('td').forEach(cell => {
+                    rowData.push(cell.innerText);
+                });
+                dataToSave.push(rowData);
+            });
+            // حفظ المصفوفة في ذاكرة المتصفح
+            localStorage.setItem('scheduleData', JSON.stringify(dataToSave));
+            apiSetState('scheduleData', dataToSave);
+            // إظهار رسالة نجاح
+            const msg = document.getElementById('saveMsg');
+            msg.style.display = 'block';
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 2000);
+        }
+
+        // دالة تصفير البيانات
+        function resetData() {
+            if (confirm('هل أنت متأكد من حذف جميع التعديلات والعودة للجدول الأصلي؟')) {
+                localStorage.removeItem('scheduleData');
+                apiSetState('scheduleData', []);
+                initTable(); // إعادة بناء الجدول بالبيانات الأصلية
+            }
+        }
+
+        // دالة تصدير البيانات كـ JSON
+        function exportJSONData() {
+            const rows = document.querySelectorAll('tbody tr');
+            const dataToExport = [];
+            rows.forEach(row => {
+                const rowData = [];
+                row.querySelectorAll('td').forEach(cell => {
+                    rowData.push(cell.innerText);
+                });
+                dataToExport.push(rowData);
+            });
+
+            const jsonString = JSON.stringify(dataToExport, null, 2);
+            const blob = new Blob([jsonString], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const date = new Date();
+            const fileName = `بيانات_الجدول_${date.getFullYear()}-${date.getMonth()+1}-${date.getDate()}.json`;
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // دالة استيراد البيانات من JSON
+        function importJSONFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const jsonContent = JSON.parse(e.target.result);
+                    if (Array.isArray(jsonContent) && jsonContent.length > 0) {
+                        // مسح الجدول الحالي
+                        tbody.innerHTML = '';
+                        // إضافة البيانات المستوردة
+                        jsonContent.forEach(rowData => {
+                            const tr = createRow(rowData);
+                            tbody.appendChild(tr);
+                        });
+                        // حفظ البيانات المستوردة
+                        localStorage.setItem('scheduleData', JSON.stringify(jsonContent));
+                        apiSetState('scheduleData', jsonContent);
+                        // إظهار رسالة نجاح
+                        const msg = document.getElementById('saveMsg');
+                        msg.style.display = 'block';
+                        setTimeout(() => {
+                            msg.style.display = 'none';
+                        }, 2000);
+                    } else {
+                        throw new Error("تنسيق الملف غير صحيح");
+                    }
+                } catch (error) {
+                    console.error('Error importing data:', error);
+                    alert('حدث خطأ في الملف! ' + error.message);
+                }
+                document.getElementById('importFile').value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        // دالة تسجيل الخروج
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        }
+
+        // تشغيل عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', initTable);
+    </script>
+</body>
+</html>
